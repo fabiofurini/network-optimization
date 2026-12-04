@@ -113,7 +113,7 @@ title: "The linear programming model"
 
     - the optimal solution of the $\mathrm{PD}$ model is not unique: $\mathit{ES}$ and $\mathit{LS}$ are both optimal, and they differ, for example, on activity $4$, with $\mathit{ES}_4=16$ and $\mathit{LS}_4=20$;
 
-    - with $\vet{t}=\mathit{ES}$ the reduced costs $\bar{c}_{ij}=\mathit{ES}_j-\mathit{EF}_i$ are zero on every arc except $\bar{c}_{58}=9$, $\bar{c}_{9,10}=2$, $\bar{c}_{11,14}=1$ and $\bar{c}_{13,15}=4$. The arcs $(3,4)$, $(4,7)$, $(7,8)$, $(8,13)$ are tight, but the tight arcs from activity $13$ do not reach FINISH, so the chain $4,7,8,13$ is not on a critical path.
+    - with $\vet{t}=\mathit{ES}$ the reduced costs $\bar{c}_{ij}=\mathit{ES}_j-\mathit{EF}_i$ are zero on every arc except $\bar{c}_{5,8}=9$, $\bar{c}_{9,10}=2$, $\bar{c}_{11,14}=1$ and $\bar{c}_{13,15}=4$. The arcs $(3,4)$, $(4,7)$, $(7,8)$, $(8,13)$ are tight, but the tight arcs from activity $13$ do not reach FINISH, so the chain $4,7,8,13$ is not on a critical path.
 
 !!! chiave ""
 

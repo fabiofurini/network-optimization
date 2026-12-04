@@ -61,7 +61,7 @@ title: "Feasibility conditions"
 
     1. With $b_5=-1$, $b_6=1$ and $b_i=0$ for the other nodes, the network is balanced. But node $6$ has no leaving arc: for $S=\{6\}$ we get $\delta^+(S)=\emptyset$, and the cut condition fails, since $b_6=1>0$.
 
-    2. With $b_1=9$, $b_6=-8$ and the other balances as in <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span>, the network is balanced, since $9+2-3-8=0$. For $S=\{1\}$ we get $u(\delta^+(S))=u_{12}+u_{13}=8<9=b_1$: node $1$ cannot send out its supply.
+    2. With $b_1=9$, $b_6=-8$ and the other balances as in <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span>, the network is balanced, since $9+2-3-8=0$. For $S=\{1\}$ we get $u(\delta^+(S))=u_{1,2}+u_{1,3}=8<9=b_1$: node $1$ cannot send out its supply.
 
     For the reference network itself, all the $62$ sets $S$ with $\emptyset \neq S \neq N$ satisfy the cut condition, and the flow $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> is feasible.
 

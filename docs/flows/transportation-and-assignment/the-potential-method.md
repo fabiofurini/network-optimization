@@ -157,14 +157,14 @@ title: "The potential method"
     In the first iteration the potentials of the north-west basis come from $\pi_7=0$, along the tree:
 
     $$
-    \pi_2=\pi_7+c_{27}=2,\qquad \pi_3=\pi_7+c_{37}=6,\qquad \pi_5=\pi_2-c_{25}=-2,
+    \pi_2=\pi_7+c_{2,7}=2,\qquad \pi_3=\pi_7+c_{3,7}=6,\qquad \pi_5=\pi_2-c_{2,5}=-2,
     $$
 
     $$
-    \pi_6=\pi_2-c_{26}=0,\qquad \pi_1=\pi_5+c_{15}=7,\qquad \pi_4=\pi_1-c_{14}=6 .
+    \pi_6=\pi_2-c_{2,6}=0,\qquad \pi_1=\pi_5+c_{1,5}=7,\qquad \pi_4=\pi_1-c_{1,4}=6 .
     $$
 
-    For example, $\bar{c}_{35}=c_{35}-\pi_3+\pi_5=1-6-2=-7$.
+    For example, $\bar{c}_{3,5}=c_{3,5}-\pi_3+\pi_5=1-6-2=-7$.
 
     <div class="tabella" markdown="0"><table>
     <tr>
@@ -212,11 +212,11 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The negative reduced costs are $\bar{c}_{35}=-7$, $\bar{c}_{16}=-5$, $\bar{c}_{17}=-4$, $\bar{c}_{36}=-2$; the cell $(3,5)$ enters the basis.
+    - The negative reduced costs are $\bar{c}_{3,5}=-7$, $\bar{c}_{1,6}=-5$, $\bar{c}_{1,7}=-4$, $\bar{c}_{3,6}=-2$; the cell $(3,5)$ enters the basis.
 
     - The cycle is $\,(3,5)^{+},\ (3,7)^{-},\ (2,7)^{+},\ (2,5)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{37}=30$ and $\bar{x}_{25}=5$: $\theta=5$, and the cell $(2,5)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{3,7}=30$ and $\bar{x}_{2,5}=5$: $\theta=5$, and the cell $(2,5)$ leaves the basis.
 
     - The cost goes from $440$ to $440+5\cdot(-7)=405$.
 
@@ -272,11 +272,11 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The negative reduced costs are $\bar{c}_{16}=-12$, $\bar{c}_{17}=-11$, $\bar{c}_{36}=-2$; the cell $(1,6)$ enters the basis.
+    - The negative reduced costs are $\bar{c}_{1,6}=-12$, $\bar{c}_{1,7}=-11$, $\bar{c}_{3,6}=-2$; the cell $(1,6)$ enters the basis.
 
     - The cycle is $\,(1,6)^{+},\ (1,5)^{-},\ (3,5)^{+},\ (3,7)^{-},\ (2,7)^{+},\ (2,6)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{15}=20$, $\bar{x}_{37}=25$ and $\bar{x}_{26}=15$: $\theta=15$, and the cell $(2,6)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{1,5}=20$, $\bar{x}_{3,7}=25$ and $\bar{x}_{2,6}=15$: $\theta=15$, and the cell $(2,6)$ leaves the basis.
 
     - The cost goes from $405$ to $405+15\cdot(-12)=225$.
 
@@ -326,11 +326,11 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The only negative reduced cost is $\bar{c}_{17}=-11$: the cell $(1,7)$ enters the basis.
+    - The only negative reduced cost is $\bar{c}_{1,7}=-11$: the cell $(1,7)$ enters the basis.
 
     - The cycle is $\,(1,7)^{+},\ (1,5)^{-},\ (3,5)^{+},\ (3,7)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{15}=5$ and $\bar{x}_{37}=10$: $\theta=5$, and the cell $(1,5)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{1,5}=5$ and $\bar{x}_{3,7}=10$: $\theta=5$, and the cell $(1,5)$ leaves the basis.
 
     - The cost goes from $225$ to $225+5\cdot(-11)=170$.
 
@@ -380,11 +380,11 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The only negative reduced cost is $\bar{c}_{36}=-1$: the cell $(3,6)$ enters the basis.
+    - The only negative reduced cost is $\bar{c}_{3,6}=-1$: the cell $(3,6)$ enters the basis.
 
     - The cycle is $\,(3,6)^{+},\ (3,7)^{-},\ (1,7)^{+},\ (1,6)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{37}=5$ and $\bar{x}_{16}=15$: $\theta=5$, and the cell $(3,7)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{3,7}=5$ and $\bar{x}_{1,6}=15$: $\theta=5$, and the cell $(3,7)$ leaves the basis.
 
     - The cost goes from $170$ to $170+5\cdot(-1)=165$.
 
@@ -439,8 +439,8 @@ title: "The potential method"
 - The optimal solution is
 
     $$
-    \tilde{x}_{14}=10,\quad \tilde{x}_{16}=10,\quad \tilde{x}_{17}=10,\quad \tilde{x}_{27}=30,\quad \tilde{x}_{35}=25,\quad
-    \tilde{x}_{36}=5, \qquad z(\mathrm{TP})=165 .
+    \tilde{x}_{1,4}=10,\quad \tilde{x}_{1,6}=10,\quad \tilde{x}_{1,7}=10,\quad \tilde{x}_{2,7}=30,\quad \tilde{x}_{3,5}=25,\quad
+    \tilde{x}_{3,6}=5, \qquad z(\mathrm{TP})=165 .
     $$
 
     Every cell outside the basis has $\bar{c}_{ij}>0$, so by <span style="color:#1971c2">[Theorem 7.10](#box-16-ta-th-opt)</span> the optimum is unique.
@@ -556,15 +556,15 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The only negative reduced cost is $\bar{c}_{34}=-10$: the cell $(3,4)$ enters the basis.
+    - The only negative reduced cost is $\bar{c}_{3,4}=-10$: the cell $(3,4)$ enters the basis.
 
     - The cycle is $\,(3,4)^{+},\ (3,5)^{-},\ (2,5)^{+},\ (2,4)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{35}=5$ and $\bar{x}_{24}=0$: $\theta=0$, and the cell $(2,4)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{3,5}=5$ and $\bar{x}_{2,4}=0$: $\theta=0$, and the cell $(2,4)$ leaves the basis.
 
     - The pivot is degenerate: the solution and its cost $z=250$ do not change, only the basis does.
 
-    In the second iteration the basis has changed, so the potentials have changed too: now $\bar{c}_{15}<0$.
+    In the second iteration the basis has changed, so the potentials have changed too: now $\bar{c}_{1,5}<0$.
 
     <div class="tabella" markdown="0"><table>
     <tr>
@@ -607,11 +607,11 @@ title: "The potential method"
     </tr>
     </table></div>
 
-    - The only negative reduced cost is $\bar{c}_{15}=-3$: the cell $(1,5)$ enters the basis.
+    - The only negative reduced cost is $\bar{c}_{1,5}=-3$: the cell $(1,5)$ enters the basis.
 
     - The cycle is $\,(1,5)^{+},\ (1,4)^{-},\ (3,4)^{+},\ (3,5)^{-}$.
 
-    - The cells with sign $-$ have $\bar{x}_{14}=30$ and $\bar{x}_{35}=5$: $\theta=5$, and the cell $(3,5)$ leaves the basis.
+    - The cells with sign $-$ have $\bar{x}_{1,4}=30$ and $\bar{x}_{3,5}=5$: $\theta=5$, and the cell $(3,5)$ leaves the basis.
 
     - The cost goes from $250$ to $250+5\cdot(-3)=235$.
 

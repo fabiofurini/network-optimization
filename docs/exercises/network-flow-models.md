@@ -143,9 +143,9 @@ title: "Exercises · Network flow models"
 
         and the $\mathrm{MCF}$ model has one equation per node (one row of $\mat{B}$):
 
-        $\begin{array}{rrrrrrrrcr} \min & 6x_{12} & +2x_{23} & +2x_{35} & +x_{41} & +5x_{43} & +3x_{45} & +6x_{52} & & \\[1ex] \text{subject to} & x_{12} &  &  & -x_{41} &  &  &  & = & 1\\ & -x_{12} & +x_{23} &  &  &  &  & -x_{52} & = & 0\\ &  & -x_{23} & +x_{35} &  & -x_{43} &  &  & = & -3\\ &  &  &  & x_{41} & +x_{43} & +x_{45} &  & = & 3\\ &  &  & -x_{35} &  &  & -x_{45} & +x_{52} & = & -1\\ \end{array}$
+        $\begin{array}{rrrrrrrrcr} \min & 6x_{1,2} & +2x_{2,3} & +2x_{3,5} & +x_{4,1} & +5x_{4,3} & +3x_{4,5} & +6x_{5,2} & & \\[1ex] \text{subject to} & x_{1,2} &  &  & -x_{4,1} &  &  &  & = & 1\\ & -x_{1,2} & +x_{2,3} &  &  &  &  & -x_{5,2} & = & 0\\ &  & -x_{2,3} & +x_{3,5} &  & -x_{4,3} &  &  & = & -3\\ &  &  &  & x_{4,1} & +x_{4,3} & +x_{4,5} &  & = & 3\\ &  &  & -x_{3,5} &  &  & -x_{4,5} & +x_{5,2} & = & -1\\ \end{array}$
 
-        together with $0 \le x_{12} \le 1$, $0 \le x_{23} \le 3$, $0 \le x_{35} \le 4$, $0 \le x_{41} \le 2$, $0 \le x_{43} \le 2$, $0 \le x_{45} \le 3$, $0 \le x_{52} \le 3$.
+        together with $0 \le x_{1,2} \le 1$, $0 \le x_{2,3} \le 3$, $0 \le x_{3,5} \le 4$, $0 \le x_{4,1} \le 2$, $0 \le x_{4,3} \le 2$, $0 \le x_{4,5} \le 3$, $0 \le x_{5,2} \le 3$.
 
     3. We compute the outflow minus the inflow of every node, and compare it with $\vet{b}$:
 
@@ -234,11 +234,11 @@ title: "Exercises · Network flow models"
 
         and the lower bounds of $\delta^-(S)$ are zero. Since $5>3$, the cut condition fails: the nodes of $S$ have $5$ units to send out and the arcs leaving $S$ carry at most $3$. The network is balanced but has no feasible flow.
 
-    3. The missing capacity is $5-3=2$, so $u_{34}$ must go from $3$ to $5$. Then $u(\delta^+(S))=5=5$ and the condition holds for $S$ with equality: every arc leaving $S$ must be at capacity. With this capacity all the cut conditions hold and the network has a feasible flow.
+    3. The missing capacity is $5-3=2$, so $u_{3,4}$ must go from $3$ to $5$. Then $u(\delta^+(S))=5=5$ and the condition holds for $S$ with equality: every arc leaving $S$ must be at capacity. With this capacity all the cut conditions hold and the network has a feasible flow.
 
     !!! chiave ""
 
-        $\sum_i b_i=0$ is not enough: the set $S=\{1,2,3,5,6\}$ violates the cut condition by $2$ units, and raising $u_{34}$ to $5$ repairs the network.
+        $\sum_i b_i=0$ is not enough: the set $S=\{1,2,3,5,6\}$ violates the cut condition by $2$ units, and raising $u_{3,4}$ to $5$ repairs the network.
 
 <a id="esercizio-4-3"></a>
 
@@ -340,7 +340,7 @@ title: "Exercises · Network flow models"
 
     We use the rules (F1)–(F5) of the box at the beginning of these exercises.
 
-    1. Each arc with $l_{ij}>0$ takes $l_{ij}$ units from its tail and gives them to its head: $(3,4)$ with $l_{34}=1$, $(4,5)$ with $l_{45}=1$, $(5,2)$ with $l_{52}=2$. Hence
+    1. Each arc with $l_{ij}>0$ takes $l_{ij}$ units from its tail and gives them to its head: $(3,4)$ with $l_{3,4}=1$, $(4,5)$ with $l_{4,5}=1$, $(5,2)$ with $l_{5,2}=2$. Hence
 
         $$
         \mat{B}\vet{l}=(0,\,-2,\,1,\,0,\,1)', \qquad \vet{b}'=\vet{b}-\mat{B}\vet{l}=(3,\,-4,\,0,\,0,\,1)',
@@ -603,15 +603,15 @@ title: "Exercises · Network flow models"
 
         $$
         \begin{aligned}
-        -x_{16}-x_{46}&=-3,\\
-        x_{14}+x_{15}+x_{16}&=7,\\
-        x_{42}+x_{43}+x_{45}+x_{46}-x_{14}&=3.
+        -x_{1,6}-x_{4,6}&=-3,\\
+        x_{1,4}+x_{1,5}+x_{1,6}&=7,\\
+        x_{4,2}+x_{4,3}+x_{4,5}+x_{4,6}-x_{1,4}&=3.
         \end{aligned}
         $$
 
         The flow on the dummy arc is the supply that node $i$ does not send.
 
-    4. The flows on the dummy arcs are $\tilde{x}_{16}=3$, $\tilde{x}_{46}=0$: node $1$ sends $4$ of its $7$ units and leaves $3$ unused; node $4$ sends $3$ of its $3$ units and leaves $0$ unused. The dummy arcs cost zero, so the optimal cost is that of the original arcs, $26$.
+    4. The flows on the dummy arcs are $\tilde{x}_{1,6}=3$, $\tilde{x}_{4,6}=0$: node $1$ sends $4$ of its $7$ units and leaves $3$ unused; node $4$ sends $3$ of its $3$ units and leaves $0$ unused. The dummy arcs cost zero, so the optimal cost is that of the original arcs, $26$.
 
     !!! chiave ""
 

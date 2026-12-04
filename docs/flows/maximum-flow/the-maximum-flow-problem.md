@@ -86,13 +86,13 @@ title: "The maximum flow problem"
 
     ![Figure 1](../../img/maximum-flow/fig01.svg){ .fig loading=lazy  }
 
-    The flow $\bar{\vet{x}}$ of the table is feasible. For example, at node $4$ the inflow is $\bar{x}_{24}+\bar{x}_{54}=3+0=3$ and the outflow is $\bar{x}_{43}+\bar{x}_{46}=2+1=3$. Its value is
+    The flow $\bar{\vet{x}}$ of the table is feasible. For example, at node $4$ the inflow is $\bar{x}_{2,4}+\bar{x}_{5,4}=3+0=3$ and the outflow is $\bar{x}_{4,3}+\bar{x}_{4,6}=2+1=3$. Its value is
 
     $$
-    v=\bar{x}_{12}+\bar{x}_{13}=3+0=3 ,
+    v=\bar{x}_{1,2}+\bar{x}_{1,3}=3+0=3 ,
     $$
 
-    and node $6$ receives $\bar{x}_{46}+\bar{x}_{56}=1+2=3$ units. In the figure each arc carries $\bar{x}_{ij}/u_{ij}$: the arcs with $0<\bar{x}_{ij}<u_{ij}$ are blue, the saturated arcs ($\bar{x}_{ij}=u_{ij}$) red, and the empty arcs grey and dashed.
+    and node $6$ receives $\bar{x}_{4,6}+\bar{x}_{5,6}=1+2=3$ units. In the figure each arc carries $\bar{x}_{ij}/u_{ij}$: the arcs with $0<\bar{x}_{ij}<u_{ij}$ are blue, the saturated arcs ($\bar{x}_{ij}=u_{ij}$) red, and the empty arcs grey and dashed.
 
     ![Figure 2](../../img/maximum-flow/fig02.svg){ .fig loading=lazy  }
 

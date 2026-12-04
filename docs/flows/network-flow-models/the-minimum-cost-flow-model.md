@@ -55,9 +55,9 @@ title: "The minimum cost flow model"
 
     For the network of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> the $\mathrm{MCF}$ model has $9$ variables and $6$ equations:
 
-    $\begin{array}{rrrrrrrrrrcr} \min & 2x_{12} & +2x_{13} & +5x_{24} & +2x_{32} & +3x_{35} & +3x_{43} & +5x_{46} & +5x_{54} & +3x_{56} & & \\[1ex] \text{subject to} & x_{12} & +x_{13} & & & & & & & & = & 5\\ & -x_{12} & & +x_{24} & -x_{32} & & & & & & = & 2\\ & & -x_{13} & & +x_{32} & +x_{35} & -x_{43} & & & & = & 0\\ & & & -x_{24} & & & +x_{43} & +x_{46} & -x_{54} & & = & -3\\ & & & & & -x_{35} & & & +x_{54} & +x_{56} & = & 0\\ & & & & & & & -x_{46} & & -x_{56} & = & -4 \end{array}$
+    $\begin{array}{rrrrrrrrrrcr} \min & 2x_{1,2} & +2x_{1,3} & +5x_{2,4} & +2x_{3,2} & +3x_{3,5} & +3x_{4,3} & +5x_{4,6} & +5x_{5,4} & +3x_{5,6} & & \\[1ex] \text{subject to} & x_{1,2} & +x_{1,3} & & & & & & & & = & 5\\ & -x_{1,2} & & +x_{2,4} & -x_{3,2} & & & & & & = & 2\\ & & -x_{1,3} & & +x_{3,2} & +x_{3,5} & -x_{4,3} & & & & = & 0\\ & & & -x_{2,4} & & & +x_{4,3} & +x_{4,6} & -x_{5,4} & & = & -3\\ & & & & & -x_{3,5} & & & +x_{5,4} & +x_{5,6} & = & 0\\ & & & & & & & -x_{4,6} & & -x_{5,6} & = & -4 \end{array}$
 
-    together with $0 \le x_{12} \le 4$, $0 \le x_{13} \le 4$, $0 \le x_{24} \le 4$, $0 \le x_{32} \le 2$, $0 \le x_{35} \le 4$, $0 \le x_{43} \le 3$, $0 \le x_{46} \le 5$, $0 \le x_{54} \le 3$, $0 \le x_{56} \le 2$. The coefficient matrix of the equations is the incidence matrix $\mat{B}$ of the reference graph.
+    together with $0 \le x_{1,2} \le 4$, $0 \le x_{1,3} \le 4$, $0 \le x_{2,4} \le 4$, $0 \le x_{3,2} \le 2$, $0 \le x_{3,5} \le 4$, $0 \le x_{4,3} \le 3$, $0 \le x_{4,6} \le 5$, $0 \le x_{5,4} \le 3$, $0 \le x_{5,6} \le 2$. The coefficient matrix of the equations is the incidence matrix $\mat{B}$ of the reference graph.
 
 !!! chiave ""
 

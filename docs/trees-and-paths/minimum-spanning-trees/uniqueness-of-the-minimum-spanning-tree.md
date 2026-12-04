@@ -58,11 +58,11 @@ title: "Uniqueness of the minimum spanning tree"
 
 !!! esempio "Example 2.9: ties on the reference graph"
 
-    - Let $w_{12}=3$ instead of $4$, so that $w_{12}=w_{23}=3$. The fundamental cycle of $\{1,2\}$ in $\tilde{F}$ is $1,3,2,1$, with $w_{23}=w_{12}$: by <span style="color:#1971c2">[Proposition 2.16](#box-24-mst-prop-ties)</span>(b), the tree $\{1,2\},\{1,3\},\{3,4\},\{4,5\},\{5,6\}$ is also optimal, with weight $18$.
+    - Let $w_{1,2}=3$ instead of $4$, so that $w_{1,2}=w_{2,3}=3$. The fundamental cycle of $\{1,2\}$ in $\tilde{F}$ is $1,3,2,1$, with $w_{2,3}=w_{1,2}$: by <span style="color:#1971c2">[Proposition 2.16](#box-24-mst-prop-ties)</span>(b), the tree $\{1,2\},\{1,3\},\{3,4\},\{4,5\},\{5,6\}$ is also optimal, with weight $18$.
 
     - Enumeration confirms that these are the only two minimum spanning trees. Kruskal's algorithm, scanning $\{1,2\}$ before $\{2,3\}$, returns the one with $\{1,2\}$.
 
-    - Ties do not always create several optimal trees: with $w_{35}=w_{46}=9$ the tree $\tilde{F}$ is still the unique minimum spanning tree, because each of the four edges outside it remains strictly the heaviest of its cycle.
+    - Ties do not always create several optimal trees: with $w_{3,5}=w_{4,6}=9$ the tree $\tilde{F}$ is still the unique minimum spanning tree, because each of the four edges outside it remains strictly the heaviest of its cycle.
 
 !!! chiave ""
 

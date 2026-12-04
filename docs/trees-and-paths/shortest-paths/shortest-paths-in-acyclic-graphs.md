@@ -65,7 +65,7 @@ title: "Shortest paths in acyclic graphs"
 
 !!! esempio "Example 3.6: an acyclic instance"
 
-    Reversing the arc $(4,3)$ of the reference graph into $(3,4)$, with $d_{34}=1$, gives an acyclic graph. We give it the lengths of <span style="color:#1971c2">[Example 3.1](shortest-path-problems.md#box-2-sp-ex-ref)</span> except $d_{54}=-3$ (red).
+    Reversing the arc $(4,3)$ of the reference graph into $(3,4)$, with $d_{3,4}=1$, gives an acyclic graph. We give it the lengths of <span style="color:#1971c2">[Example 3.1](shortest-path-problems.md#box-2-sp-ex-ref)</span> except $d_{5,4}=-3$ (red).
 
     ![Figure 3](../../img/shortest-paths/fig03.svg){ .fig loading=lazy  }
 

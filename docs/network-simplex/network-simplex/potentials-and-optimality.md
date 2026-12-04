@@ -108,25 +108,25 @@ title: "Potentials and optimality"
 
     $$
     \begin{gathered}
-    \pi_6=0, \qquad \pi_4=\pi_6+c_{46}=5, \qquad \pi_2=\pi_4+c_{24}=10,\\
-    \pi_5=\pi_4+c_{54}=10, \qquad \pi_1=\pi_2+c_{12}=12, \qquad \pi_3=\pi_2+c_{32}=12 .
+    \pi_6=0, \qquad \pi_4=\pi_6+c_{4,6}=5, \qquad \pi_2=\pi_4+c_{2,4}=10,\\
+    \pi_5=\pi_4+c_{5,4}=10, \qquad \pi_1=\pi_2+c_{1,2}=12, \qquad \pi_3=\pi_2+c_{3,2}=12 .
     \end{gathered}
     $$
 
-    For example, $\pi_1=c_{12}+c_{24}+c_{46}=12$ is the cost of the tree path $1,2,4,6$. The reduced costs of the nonbasic arcs are
+    For example, $\pi_1=c_{1,2}+c_{2,4}+c_{4,6}=12$ is the cost of the tree path $1,2,4,6$. The reduced costs of the nonbasic arcs are
 
     $$
     \begin{gathered}
-    \bar{c}_{13}=2-12+12=2, \qquad \bar{c}_{35}=3-12+10=1,\\
-    \bar{c}_{43}=3-5+12=10, \qquad \bar{c}_{56}=3-10+0=-7 .
+    \bar{c}_{1,3}=2-12+12=2, \qquad \bar{c}_{3,5}=3-12+10=1,\\
+    \bar{c}_{4,3}=3-5+12=10, \qquad \bar{c}_{5,6}=3-10+0=-7 .
     \end{gathered}
     $$
 
-    - The arc $(4,3) \in L$ has $\bar{c}_{43} \ge 0$, and the arc $(5,6) \in U$ has $\bar{c}_{56} \le 0$.
+    - The arc $(4,3) \in L$ has $\bar{c}_{4,3} \ge 0$, and the arc $(5,6) \in U$ has $\bar{c}_{5,6} \le 0$.
 
     - The arcs $(1,3)$ and $(3,5)$ are in $U$ with positive reduced cost: the conditions of <span style="color:#1971c2">[Theorem 8.10](#box-12-ns-th-optimality)</span> fail.
 
-    - The fundamental cycle of $(1,3)$, in its direction, is $1,3,2,1$: it uses $(1,3)$ and $(3,2)$ forward and $(1,2)$ backward, and its cost is $c_{13}+c_{32}-c_{12}=2+2-2=2=\bar{c}_{13}$. Decreasing $x_{13}$ and sending the flow around the cycle in the opposite direction lowers the cost by $2$ per unit.
+    - The fundamental cycle of $(1,3)$, in its direction, is $1,3,2,1$: it uses $(1,3)$ and $(3,2)$ forward and $(1,2)$ backward, and its cost is $c_{1,3}+c_{3,2}-c_{1,2}=2+2-2=2=\bar{c}_{1,3}$. Decreasing $x_{1,3}$ and sending the flow around the cycle in the opposite direction lowers the cost by $2$ per unit.
 
 !!! chiave ""
 

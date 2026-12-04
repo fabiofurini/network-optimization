@@ -57,7 +57,7 @@ title: "Exercises · Transportation and assignment"
 
     We use the rules (F1)–(F5) of the box at the beginning of these exercises.
 
-    1. The total supply is $30+40+20=90$ and the total demand is $15+25+40=80$: the instance is not balanced, with an excess of $10$ units. We add the dummy destination $7$ with demand $d_{7}=10$ and costs $c_{17}=c_{27}=c_{37}=0$:
+    1. The total supply is $30+40+20=90$ and the total demand is $15+25+40=80$: the instance is not balanced, with an excess of $10$ units. We add the dummy destination $7$ with demand $d_{7}=10$ and costs $c_{1,7}=c_{2,7}=c_{3,7}=0$:
 
         $$
         \begin{array}{c|cccc|c}
@@ -389,7 +389,7 @@ title: "Exercises · Transportation and assignment"
 
         with cost $4 \cdot 15+6 \cdot 5+8 \cdot 10+7 \cdot 15+3 \cdot 20+2 \cdot 5=345$.
 
-    2. From $\pi_7=0$ along the basic cells: $\pi_{1}=7,\ \pi_{2}=6,\ \pi_{3}=2,\ \pi_{4}=3,\ \pi_{5}=1,\ \pi_{6}=-1,\ \pi_{7}=0$. The reduced costs of the non-basic cells are in the first tableau of the next answer; $\bar{c}_{25}=-3$ and $\bar{c}_{24}=-1$ are negative, so the solution is not optimal.
+    2. From $\pi_7=0$ along the basic cells: $\pi_{1}=7,\ \pi_{2}=6,\ \pi_{3}=2,\ \pi_{4}=3,\ \pi_{5}=1,\ \pi_{6}=-1,\ \pi_{7}=0$. The reduced costs of the non-basic cells are in the first tableau of the next answer; $\bar{c}_{2,5}=-3$ and $\bar{c}_{2,4}=-1$ are negative, so the solution is not optimal.
 
     3. The tableaux contain the amounts of the basic cells (blue, bold) and the reduced costs of the other cells; the potentials are on the margins. <br><strong>Iteration 1</strong><br> Potentials: $\pi_{1}=7,\ \pi_{2}=6,\ \pi_{3}=2,\ \pi_{4}=3,\ \pi_{5}=1,\ \pi_{6}=-1,\ \pi_{7}=0$.
 
@@ -436,11 +436,11 @@ title: "Exercises · Transportation and assignment"
         </tr>
         </table></div>
 
-        - The negative reduced costs are $\bar{c}_{25}=-3$, $\bar{c}_{24}=-1$; the cell $(2,5)$ enters the basis.
+        - The negative reduced costs are $\bar{c}_{2,5}=-3$, $\bar{c}_{2,4}=-1$; the cell $(2,5)$ enters the basis.
 
         - The cycle is $\,(2,5)^{+},\ (2,6)^{-},\ (1,6)^{+},\ (1,5)^{-}$.
 
-        - The cells with sign $-$ have $\bar{x}_{26}=15$ and $\bar{x}_{15}=5$: $\theta=5$, and the cell $(1,5)$ leaves the basis.
+        - The cells with sign $-$ have $\bar{x}_{2,6}=15$ and $\bar{x}_{1,5}=5$: $\theta=5$, and the cell $(1,5)$ leaves the basis.
 
         - The cost goes from $345$ to $345+5\cdot(-3)=330$.
 
@@ -489,11 +489,11 @@ title: "Exercises · Transportation and assignment"
         </tr>
         </table></div>
 
-        - The only negative reduced cost is $\bar{c}_{24}=-1$: the cell $(2,4)$ enters the basis.
+        - The only negative reduced cost is $\bar{c}_{2,4}=-1$: the cell $(2,4)$ enters the basis.
 
         - The cycle is $\,(2,4)^{+},\ (2,6)^{-},\ (1,6)^{+},\ (1,4)^{-}$.
 
-        - The cells with sign $-$ have $\bar{x}_{26}=10$ and $\bar{x}_{14}=15$: $\theta=10$, and the cell $(2,6)$ leaves the basis.
+        - The cells with sign $-$ have $\bar{x}_{2,6}=10$ and $\bar{x}_{1,4}=15$: $\theta=10$, and the cell $(2,6)$ leaves the basis.
 
         - The cost goes from $330$ to $330+10\cdot(-1)=320$.
 
@@ -554,7 +554,7 @@ title: "Exercises · Transportation and assignment"
 
     !!! chiave ""
 
-        From the north-west corner (cost $345$) the potential method makes $2$ pivots and reaches the unique optimum $\tilde{x}_{14}=5$, $\tilde{x}_{16}=25$, $\tilde{x}_{24}=10$, $\tilde{x}_{25}=5$, $\tilde{x}_{36}=20$, $\tilde{x}_{37}=5$, with cost $320$.
+        From the north-west corner (cost $345$) the potential method makes $2$ pivots and reaches the unique optimum $\tilde{x}_{1,4}=5$, $\tilde{x}_{1,6}=25$, $\tilde{x}_{2,4}=10$, $\tilde{x}_{2,5}=5$, $\tilde{x}_{3,6}=20$, $\tilde{x}_{3,7}=5$, with cost $320$.
 
 <a id="esercizio-7-3"></a>
 
@@ -710,11 +710,11 @@ title: "Exercises · Transportation and assignment"
         </tr>
         </table></div>
 
-        - The negative reduced costs are $\bar{c}_{34}=-8$, $\bar{c}_{35}=-3$, $\bar{c}_{24}=-2$; the cell $(3,4)$ enters the basis.
+        - The negative reduced costs are $\bar{c}_{3,4}=-8$, $\bar{c}_{3,5}=-3$, $\bar{c}_{2,4}=-2$; the cell $(3,4)$ enters the basis.
 
         - The cycle is $\,(3,4)^{+},\ (3,6)^{-},\ (2,6)^{+},\ (2,5)^{-},\ (1,5)^{+},\ (1,4)^{-}$.
 
-        - The cells with sign $-$ have $\bar{x}_{36}=25$, $\bar{x}_{25}=0$ and $\bar{x}_{14}=10$: $\theta=0$, and the cell $(2,5)$ leaves the basis.
+        - The cells with sign $-$ have $\bar{x}_{3,6}=25$, $\bar{x}_{2,5}=0$ and $\bar{x}_{1,4}=10$: $\theta=0$, and the cell $(2,5)$ leaves the basis.
 
         - The pivot is degenerate: the solution and its cost $z=310$ do not change, only the basis does.
 
@@ -758,11 +758,11 @@ title: "Exercises · Transportation and assignment"
         </tr>
         </table></div>
 
-        - The only negative reduced cost is $\bar{c}_{16}=-2$: the cell $(1,6)$ enters the basis.
+        - The only negative reduced cost is $\bar{c}_{1,6}=-2$: the cell $(1,6)$ enters the basis.
 
         - The cycle is $\,(1,6)^{+},\ (1,4)^{-},\ (3,4)^{+},\ (3,6)^{-}$.
 
-        - The cells with sign $-$ have $\bar{x}_{14}=10$ and $\bar{x}_{36}=25$: $\theta=10$, and the cell $(1,4)$ leaves the basis.
+        - The cells with sign $-$ have $\bar{x}_{1,4}=10$ and $\bar{x}_{3,6}=25$: $\theta=10$, and the cell $(1,4)$ leaves the basis.
 
         - The cost goes from $310$ to $310+10\cdot(-2)=290$.
 
@@ -808,7 +808,7 @@ title: "Exercises · Transportation and assignment"
 
         - All the reduced costs are non-negative: the basic feasible solution is optimal, with cost $z=290$.
 
-    3. The first pivot has $\theta=0$: the cell $(3,4)$ enters with value $0$ and $(2,5)$ leaves; the solution and its cost do not change, but the new potentials show a negative reduced cost. The optimal solution is $\tilde{x}_{15}=10$, $\tilde{x}_{16}=10$, $\tilde{x}_{26}=10$, $\tilde{x}_{34}=10$, $\tilde{x}_{36}=15$, with cost $290$, and it is unique, since every non-basic cell has $\bar{c}_{ij}>0$.
+    3. The first pivot has $\theta=0$: the cell $(3,4)$ enters with value $0$ and $(2,5)$ leaves; the solution and its cost do not change, but the new potentials show a negative reduced cost. The optimal solution is $\tilde{x}_{1,5}=10$, $\tilde{x}_{1,6}=10$, $\tilde{x}_{2,6}=10$, $\tilde{x}_{3,4}=10$, $\tilde{x}_{3,6}=15$, with cost $290$, and it is unique, since every non-basic cell has $\bar{c}_{ij}>0$.
 
     !!! chiave ""
 
@@ -1131,9 +1131,9 @@ title: "Exercises · Transportation and assignment"
 
     1. Each set has $m+n-1=5$ cells, so it is a basis exactly when it contains no cycle (F2).
 
-        - $T_1$ has no cycle: it is a spanning tree. Leaf by leaf, leaf $1$ gives $x_{14}=30$, leaf $4$ gives $x_{24}=5$, leaf $2$ gives $x_{26}=15$, leaf $5$ gives $x_{35}=10$, leaf $3$ gives $x_{36}=5$: the basic solution is feasible.
+        - $T_1$ has no cycle: it is a spanning tree. Leaf by leaf, leaf $1$ gives $x_{1,4}=30$, leaf $4$ gives $x_{2,4}=5$, leaf $2$ gives $x_{2,6}=15$, leaf $5$ gives $x_{3,5}=10$, leaf $3$ gives $x_{3,6}=5$: the basic solution is feasible.
 
-        - $T_2$ has no cycle: it is a spanning tree. Leaf by leaf, leaf $1$ gives $x_{16}=30$, leaf $4$ gives $x_{24}=35$, leaf $2$ gives $x_{26}=-15$, leaf $5$ gives $x_{35}=10$, leaf $3$ gives $x_{36}=5$: the value $-15$ is negative, and the basic solution is not feasible.
+        - $T_2$ has no cycle: it is a spanning tree. Leaf by leaf, leaf $1$ gives $x_{1,6}=30$, leaf $4$ gives $x_{2,4}=35$, leaf $2$ gives $x_{2,6}=-15$, leaf $5$ gives $x_{3,5}=10$, leaf $3$ gives $x_{3,6}=5$: the value $-15$ is negative, and the basic solution is not feasible.
 
         - $T_3$ contains the cells $(2,5)$, $(3,5)$, $(3,6)$, $(2,6)$, which form the cycle $2,5,3,6,2$ alternating rows and columns: their columns are linearly dependent, and $T_3$ is not a basis.
 
@@ -1264,11 +1264,11 @@ title: "Exercises · Transportation and assignment"
         </tr>
         </table></div>
 
-        - The only negative reduced cost is $\bar{c}_{36}=-7$: the cell $(3,6)$ enters the basis.
+        - The only negative reduced cost is $\bar{c}_{3,6}=-7$: the cell $(3,6)$ enters the basis.
 
         - The cycle is $\,(3,6)^{+},\ (3,4)^{-},\ (1,4)^{+},\ (1,6)^{-}$.
 
-        - The cells with sign $-$ have $\bar{x}_{34}=5$ and $\bar{x}_{16}=20$: $\theta=5$, and the cell $(3,4)$ leaves the basis.
+        - The cells with sign $-$ have $\bar{x}_{3,4}=5$ and $\bar{x}_{1,6}=20$: $\theta=5$, and the cell $(3,4)$ leaves the basis.
 
         - The cost goes from $175$ to $175+5\cdot(-7)=140$.
 

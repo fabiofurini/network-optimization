@@ -311,7 +311,7 @@ title: "Exercises · Shortest paths"
 
         The shortest path from $1$ to $6$ is $1,5,4,2,6$, of length $9$.
 
-    3. Dijkstra's algorithm makes the nodes permanent in the order $1,5,3,2,4,6$ and returns $(0,\,4,\,7,\,7,\,4,\,10)$: the labels of nodes $2,6$ are wrong. The negative arc $(4,2)$ ends in a node that is already permanent when its tail is selected, so (S1) never uses it, although $\tilde{d}(4)+d_{42}=7-4=3<4$.
+    3. Dijkstra's algorithm makes the nodes permanent in the order $1,5,3,2,4,6$ and returns $(0,\,4,\,7,\,7,\,4,\,10)$: the labels of nodes $2,6$ are wrong. The negative arc $(4,2)$ ends in a node that is already permanent when its tail is selected, so (S1) never uses it, although $\tilde{d}(4)+d_{4,2}=7-4=3<4$.
 
     !!! chiave ""
 
@@ -681,7 +681,7 @@ title: "Exercises · Shortest paths"
         </tr>
         </table></div>
 
-        The arc $(5,4)$ has $\bar{c}_{54}=3-(-4)+(-13)=-6<0$: the potentials are not feasible, and entering node $4$ through $(5,4)$ gives a path of length $7<13=\bar{d}(4)$. The path $1,3,4,6$ of $\bar{T}$ has length $20$, larger than the distance $14$: it is not shortest.
+        The arc $(5,4)$ has $\bar{c}_{5,4}=3-(-4)+(-13)=-6<0$: the potentials are not feasible, and entering node $4$ through $(5,4)$ gives a path of length $7<13=\bar{d}(4)$. The path $1,3,4,6$ of $\bar{T}$ has length $20$, larger than the distance $14$: it is not shortest.
 
     3. The reduced costs of $\tilde{\vet{\pi}}$ are all non-negative:
 

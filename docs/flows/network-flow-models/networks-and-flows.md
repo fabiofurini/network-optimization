@@ -98,11 +98,11 @@ title: "Networks and flows"
     The flow $\bar{\vet{x}}$ with
 
     $$
-    \bar{x}_{12}=1,~ \bar{x}_{13}=4,~ \bar{x}_{24}=3,~ \bar{x}_{32}=0,~ \bar{x}_{35}=4,~ \bar{x}_{43}=0,~
-    \bar{x}_{46}=2,~ \bar{x}_{54}=2,~ \bar{x}_{56}=2
+    \bar{x}_{1,2}=1,~ \bar{x}_{1,3}=4,~ \bar{x}_{2,4}=3,~ \bar{x}_{3,2}=0,~ \bar{x}_{3,5}=4,~ \bar{x}_{4,3}=0,~
+    \bar{x}_{4,6}=2,~ \bar{x}_{5,4}=2,~ \bar{x}_{5,6}=2
     $$
 
-    is feasible. For example, at node $4$ the outflow is $\bar{x}_{43}+\bar{x}_{46}=2$, the inflow is $\bar{x}_{24}+\bar{x}_{54}=5$, and $2-5=-3=b_4$. The arcs $(1,3)$, $(3,5)$ and $(5,6)$ are at capacity, and the cost of $\bar{\vet{x}}$ is $63$.
+    is feasible. For example, at node $4$ the outflow is $\bar{x}_{4,3}+\bar{x}_{4,6}=2$, the inflow is $\bar{x}_{2,4}+\bar{x}_{5,4}=5$, and $2-5=-3=b_4$. The arcs $(1,3)$, $(3,5)$ and $(5,6)$ are at capacity, and the cost of $\bar{\vet{x}}$ is $63$.
 
 ## 4.1.1 Flow across a cut
 

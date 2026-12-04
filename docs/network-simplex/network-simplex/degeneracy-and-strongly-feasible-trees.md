@@ -47,13 +47,13 @@ title: "Degeneracy and strongly feasible trees"
     </tr>
     <tr>
     <td><span class="arithmatex">\((1,3)\)</span></td>
-    <td><span class="arithmatex">\(4=u_{13}\)</span></td>
+    <td><span class="arithmatex">\(4=u_{1,3}\)</span></td>
     <td><span class="arithmatex">\(3,1,2,4,6\)</span>: the arc points away from the root</td>
     <td>yes</td>
     </tr>
     <tr>
     <td><span class="arithmatex">\((3,5)\)</span></td>
-    <td><span class="arithmatex">\(4=u_{35}\)</span></td>
+    <td><span class="arithmatex">\(4=u_{3,5}\)</span></td>
     <td><span class="arithmatex">\(3,5,4,6\)</span>: the arc points towards the root</td>
     <td>no</td>
     </tr>

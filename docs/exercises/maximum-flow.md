@@ -104,7 +104,7 @@ title: "Exercises · Maximum flow"
     1. All the flows are between $0$ and the capacity. At the nodes $2,\dots,5$ the inflow equals the outflow: node $2$: $3=2+1+0$, node $3$: $0+2+0=2$, node $4$: $1=0+1$, node $5$: $0+2=2$. The value is the net outflow of $s=1$:
 
         $$
-        v=\bar{x}_{12}+\bar{x}_{13}=3+0=3.
+        v=\bar{x}_{1,2}+\bar{x}_{1,3}=3+0=3.
         $$
 
     2. Every arc with $\bar{x}_{ij}<u_{ij}$ gives a forward arc with $r_{ij}=u_{ij}-\bar{x}_{ij}$, every arc with $\bar{x}_{ij}>0$ a backward arc $(j,i)$ with $r_{ji}=\bar{x}_{ij}$. The residual network has $13$ arcs; the backward ones, dashed, are $(2,1)$, $(3,2)$, $(4,2)$, $(5,3)$, $(6,4)$, $(6,5)$.
@@ -219,13 +219,13 @@ title: "Exercises · Maximum flow"
 
     We use the rules (M1)–(M6) of the box at the beginning of these exercises.
 
-    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,4,3,6,7$, in this order. The augmenting path is $P=1,2,4,3,6,7$; its residual capacities are $6,5,8,2,5$, so $\delta=2$. New flows: $x_{12}=0+2=2$, $x_{24}=0+2=2$, $x_{43}=0+2=2$, $x_{36}=0+2=2$, $x_{67}=0+2=2$; the value becomes $v=2$.
+    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,4,3,6,7$, in this order. The augmenting path is $P=1,2,4,3,6,7$; its residual capacities are $6,5,8,2,5$, so $\delta=2$. New flows: $x_{1,2}=0+2=2$, $x_{2,4}=0+2=2$, $x_{4,3}=0+2=2$, $x_{3,6}=0+2=2$, $x_{6,7}=0+2=2$; the value becomes $v=2$.
 
-        <strong>Iteration 2</strong><br> The search labels the nodes $1,2,4,3,5,6,7$, in this order. The augmenting path is $P=1,2,4,5,6,7$; its residual capacities are $4,3,5,1,3$, so $\delta=1$. New flows: $x_{12}=2+1=3$, $x_{24}=2+1=3$, $x_{45}=0+1=1$, $x_{56}=0+1=1$, $x_{67}=2+1=3$; the value becomes $v=3$.
+        <strong>Iteration 2</strong><br> The search labels the nodes $1,2,4,3,5,6,7$, in this order. The augmenting path is $P=1,2,4,5,6,7$; its residual capacities are $4,3,5,1,3$, so $\delta=1$. New flows: $x_{1,2}=2+1=3$, $x_{2,4}=2+1=3$, $x_{4,5}=0+1=1$, $x_{5,6}=0+1=1$, $x_{6,7}=2+1=3$; the value becomes $v=3$.
 
-        <strong>Iteration 3</strong><br> The search labels the nodes $1,2,4,3,5,7$, in this order. The augmenting path is $P=1,2,4,5,7$; its residual capacities are $3,2,4,4$, so $\delta=2$. New flows: $x_{12}=3+2=5$, $x_{24}=3+2=5$, $x_{45}=1+2=3$, $x_{57}=0+2=2$; the value becomes $v=5$.
+        <strong>Iteration 3</strong><br> The search labels the nodes $1,2,4,3,5,7$, in this order. The augmenting path is $P=1,2,4,5,7$; its residual capacities are $3,2,4,4$, so $\delta=2$. New flows: $x_{1,2}=3+2=5$, $x_{2,4}=3+2=5$, $x_{4,5}=1+2=3$, $x_{5,7}=0+2=2$; the value becomes $v=5$.
 
-        <strong>Iteration 4</strong><br> The search labels the nodes $1,2,3,4,5,7$, in this order. The augmenting path is $P=1,3,4,5,7$; its residual capacities are $9,2,2,2$, so $\delta=2$. It uses the backward arc $(3,4)$. New flows: $x_{13}=0+2=2$, $x_{43}=2-2=0$, $x_{45}=3+2=5$, $x_{57}=2+2=4$; the value becomes $v=7$.
+        <strong>Iteration 4</strong><br> The search labels the nodes $1,2,3,4,5,7$, in this order. The augmenting path is $P=1,3,4,5,7$; its residual capacities are $9,2,2,2$, so $\delta=2$. It uses the backward arc $(3,4)$. New flows: $x_{1,3}=0+2=2$, $x_{4,3}=2-2=0$, $x_{4,5}=3+2=5$, $x_{5,7}=2+2=4$; the value becomes $v=7$.
 
         <strong>Iteration 5</strong><br> The search labels only the nodes of $S=\{1,2,3\}$: $t$ is not labelled, and the algorithm stops with $v=7$.
 
@@ -328,7 +328,7 @@ title: "Exercises · Maximum flow"
 
         ![Figure 5](../img/ex-maximum-flow/fig05.svg){ .fig loading=lazy  }
 
-        <strong>Uniqueness.</strong> The minimum cuts, of capacity $7$, are $S=\{1,2,3\}$, $S=\{1,2,3,4\}$, $S=\{1,2,3,4,5\}$. By (M1) every maximum flow saturates their forward arcs and empties their backward arcs: $x_{24}=5$, $x_{36}=2$, $x_{43}=0$, $x_{45}=5$, $x_{52}=0$, $x_{56}=1$, $x_{57}=4$. Conservation then fixes the other arcs: at node $2$, $x_{12}=5$; at node $3$, $x_{13}=2$; at node $6$, $x_{67}=3$. Hence $\tilde{\vet{x}}$ is the only maximum flow.
+        <strong>Uniqueness.</strong> The minimum cuts, of capacity $7$, are $S=\{1,2,3\}$, $S=\{1,2,3,4\}$, $S=\{1,2,3,4,5\}$. By (M1) every maximum flow saturates their forward arcs and empties their backward arcs: $x_{2,4}=5$, $x_{3,6}=2$, $x_{4,3}=0$, $x_{4,5}=5$, $x_{5,2}=0$, $x_{5,6}=1$, $x_{5,7}=4$. Conservation then fixes the other arcs: at node $2$, $x_{1,2}=5$; at node $3$, $x_{1,3}=2$; at node $6$, $x_{6,7}=3$. Hence $\tilde{\vet{x}}$ is the only maximum flow.
 
     3. Iteration $4$ uses the backward arc $(3,4)$: the flow on $(4,3)$ decreases by $\delta=2$, undoing part of an earlier choice of the depth-first search.
 
@@ -393,11 +393,11 @@ title: "Exercises · Maximum flow"
 
     We use the rules (M1)–(M6) of the box at the beginning of these exercises.
 
-    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,3,4,5,6,7$, in this order. The augmenting path is $P=1,2,5,7$, with $3$ arcs; its residual capacities are $5,7,9$, so $\delta=5$. New flows: $x_{12}=0+5=5$, $x_{25}=0+5=5$, $x_{57}=0+5=5$; the value becomes $v=5$.
+    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,3,4,5,6,7$, in this order. The augmenting path is $P=1,2,5,7$, with $3$ arcs; its residual capacities are $5,7,9$, so $\delta=5$. New flows: $x_{1,2}=0+5=5$, $x_{2,5}=0+5=5$, $x_{5,7}=0+5=5$; the value becomes $v=5$.
 
-        <strong>Iteration 2</strong><br> The search labels the nodes $1,3,4,6,7$, in this order. The augmenting path is $P=1,3,6,7$, with $3$ arcs; its residual capacities are $5,1,2$, so $\delta=1$. New flows: $x_{13}=0+1=1$, $x_{36}=0+1=1$, $x_{67}=0+1=1$; the value becomes $v=6$.
+        <strong>Iteration 2</strong><br> The search labels the nodes $1,3,4,6,7$, in this order. The augmenting path is $P=1,3,6,7$, with $3$ arcs; its residual capacities are $5,1,2$, so $\delta=1$. New flows: $x_{1,3}=0+1=1$, $x_{3,6}=0+1=1$, $x_{6,7}=0+1=1$; the value becomes $v=6$.
 
-        <strong>Iteration 3</strong><br> The search labels the nodes $1,3,4,6,7$, in this order. The augmenting path is $P=1,3,4,6,7$, with $4$ arcs; its residual capacities are $4,1,2,1$, so $\delta=1$. New flows: $x_{13}=1+1=2$, $x_{34}=0+1=1$, $x_{46}=0+1=1$, $x_{67}=1+1=2$; the value becomes $v=7$.
+        <strong>Iteration 3</strong><br> The search labels the nodes $1,3,4,6,7$, in this order. The augmenting path is $P=1,3,4,6,7$, with $4$ arcs; its residual capacities are $4,1,2,1$, so $\delta=1$. New flows: $x_{1,3}=1+1=2$, $x_{3,4}=0+1=1$, $x_{4,6}=0+1=1$, $x_{6,7}=1+1=2$; the value becomes $v=7$.
 
         <strong>Iteration 4</strong><br> The search labels only the nodes of $S=\{1,3\}$: $t$ is not labelled, and the algorithm stops with $v=7$.
 
@@ -514,7 +514,7 @@ title: "Exercises · Maximum flow"
 
         Edmonds–Karp needs $3$ augmentations, against the $4$ of Ford–Fulkerson; both are far below the bound $n\,m=70$ of (M5).
 
-        <strong>Uniqueness.</strong> The minimum cuts, of capacity $7$, are $S=\{1,3\}$, $S=\{1,3,4,6\}$. By (M1) every maximum flow saturates their forward arcs and empties their backward arcs: $x_{12}=5$, $x_{24}=0$, $x_{34}=1$, $x_{36}=1$, $x_{54}=0$, $x_{67}=2$. Conservation then fixes the other arcs: at node $1$, $x_{13}=2$; at node $2$, $x_{25}=5$; at node $4$, $x_{46}=1$; at node $5$, $x_{57}=5$. Hence $\tilde{\vet{x}}$ is the only maximum flow.
+        <strong>Uniqueness.</strong> The minimum cuts, of capacity $7$, are $S=\{1,3\}$, $S=\{1,3,4,6\}$. By (M1) every maximum flow saturates their forward arcs and empties their backward arcs: $x_{1,2}=5$, $x_{2,4}=0$, $x_{3,4}=1$, $x_{3,6}=1$, $x_{5,4}=0$, $x_{6,7}=2$. Conservation then fixes the other arcs: at node $1$, $x_{1,3}=2$; at node $2$, $x_{2,5}=5$; at node $4$, $x_{4,6}=1$; at node $5$, $x_{5,7}=5$. Hence $\tilde{\vet{x}}$ is the only maximum flow.
 
     !!! chiave ""
 
@@ -711,11 +711,11 @@ title: "Exercises · Maximum flow"
 
     1. The network has the arcs $(s,i)$ for $i \in V_1$, the arcs $(i,j)$ for the $7$ edges, and the arcs $(j,t)$ for $j \in V_2$, all with capacity $1$: $15$ arcs in all.
 
-    2. <strong>Iteration 1</strong><br> The search labels the nodes $s,1,2,3,4,5,6,7,8,t$, in this order. The augmenting path is $P=s,1,5,t$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{s1}=0+1=1$, $x_{15}=0+1=1$, $x_{5t}=0+1=1$; the value becomes $v=1$.
+    2. <strong>Iteration 1</strong><br> The search labels the nodes $s,1,2,3,4,5,6,7,8,t$, in this order. The augmenting path is $P=s,1,5,t$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{s1}=0+1=1$, $x_{1,5}=0+1=1$, $x_{5t}=0+1=1$; the value becomes $v=1$.
 
-        <strong>Iteration 2</strong><br> The search labels the nodes $s,2,3,4,6,7,8,5,t$, in this order. The augmenting path is $P=s,2,6,t$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{s2}=0+1=1$, $x_{26}=0+1=1$, $x_{6t}=0+1=1$; the value becomes $v=2$.
+        <strong>Iteration 2</strong><br> The search labels the nodes $s,2,3,4,6,7,8,5,t$, in this order. The augmenting path is $P=s,2,6,t$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{s2}=0+1=1$, $x_{2,6}=0+1=1$, $x_{6t}=0+1=1$; the value becomes $v=2$.
 
-        <strong>Iteration 3</strong><br> The search labels the nodes $s,3,4,5,6,1,2,7,8,t$, in this order. The augmenting path is $P=s,4,6,2,7,t$, with $5$ arcs; its residual capacities are $1,1,1,1,1$, so $\delta=1$. It uses the backward arc $(6,2)$. New flows: $x_{s4}=0+1=1$, $x_{46}=0+1=1$, $x_{26}=1-1=0$, $x_{27}=0+1=1$, $x_{7t}=0+1=1$; the value becomes $v=3$.
+        <strong>Iteration 3</strong><br> The search labels the nodes $s,3,4,5,6,1,2,7,8,t$, in this order. The augmenting path is $P=s,4,6,2,7,t$, with $5$ arcs; its residual capacities are $1,1,1,1,1$, so $\delta=1$. It uses the backward arc $(6,2)$. New flows: $x_{s4}=0+1=1$, $x_{4,6}=0+1=1$, $x_{2,6}=1-1=0$, $x_{2,7}=0+1=1$, $x_{7t}=0+1=1$; the value becomes $v=3$.
 
         <strong>Iteration 4</strong><br> The search labels only the nodes of $S=\{s,1,3,5\}$: $t$ is not labelled, and the algorithm stops with $v=3$.
 
@@ -757,9 +757,9 @@ title: "Exercises · Maximum flow"
 
     We use the rules (M1)–(M6) of the box at the beginning of these exercises.
 
-    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,3,4,5,7,6,8$, in this order. The augmenting path is $P=1,2,5,8$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{12}=0+1=1$, $x_{25}=0+1=1$, $x_{58}=0+1=1$; the value becomes $v=1$.
+    1. <strong>Iteration 1</strong><br> The search labels the nodes $1,2,3,4,5,7,6,8$, in this order. The augmenting path is $P=1,2,5,8$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{1,2}=0+1=1$, $x_{2,5}=0+1=1$, $x_{5,8}=0+1=1$; the value becomes $v=1$.
 
-        <strong>Iteration 2</strong><br> The search labels the nodes $1,3,4,7,8$, in this order. The augmenting path is $P=1,3,7,8$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{13}=0+1=1$, $x_{37}=0+1=1$, $x_{78}=0+1=1$; the value becomes $v=2$.
+        <strong>Iteration 2</strong><br> The search labels the nodes $1,3,4,7,8$, in this order. The augmenting path is $P=1,3,7,8$, with $3$ arcs; its residual capacities are $1,1,1$, so $\delta=1$. New flows: $x_{1,3}=0+1=1$, $x_{3,7}=0+1=1$, $x_{7,8}=0+1=1$; the value becomes $v=2$.
 
         <strong>Iteration 3</strong><br> The search labels only the nodes of $S=\{1,3,4,7\}$: $t$ is not labelled, and the algorithm stops with $v=2$.
 

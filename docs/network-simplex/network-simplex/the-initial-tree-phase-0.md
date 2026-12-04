@@ -177,7 +177,7 @@ title: "The initial tree: Phase 0"
 
     - Phase 0 ends with $z_0=0$, the tree $(1,2)$, $(1,3)$, $(1,7)$, $(3,5)$, $(4,6)$, $(5,4)$ and $U=\{(2,4)\}$. All the potentials of $N$ are $1$, so $\bar{c}^0_{ij}=0$ on every arc except $(7,4)$ and $(7,6)$, which have $\bar{c}^0_{ij}=2$ and are frozen.
 
-    With the costs $c_{ij}$ the tree solution costs $74$. The arcs $(7,4)$ and $(7,6)$ have reduced costs $-10$ and $-15$, but they are frozen: the only arc that may enter is $(5,6)$, with $\bar{c}_{56}=-7$. Its residual capacity $u_{56}=2$ is the smallest along its cycle, so $(5,6)$ itself is the leaving arc and moves to $U$, and the cost becomes $74-2 \cdot 7=60$: the optimum of <span style="color:#1971c2">[Example 8.7](a-capacitated-example-with-a-degenerate-pivot.md#box-26-ns-ex-b)</span>. If $(7,6)$ could enter, $3$ units would travel from $1$ to $6$ through the artificial node, at cost $29$: not a flow of $G$.
+    With the costs $c_{ij}$ the tree solution costs $74$. The arcs $(7,4)$ and $(7,6)$ have reduced costs $-10$ and $-15$, but they are frozen: the only arc that may enter is $(5,6)$, with $\bar{c}_{5,6}=-7$. Its residual capacity $u_{5,6}=2$ is the smallest along its cycle, so $(5,6)$ itself is the leaving arc and moves to $U$, and the cost becomes $74-2 \cdot 7=60$: the optimum of <span style="color:#1971c2">[Example 8.7](a-capacitated-example-with-a-degenerate-pivot.md#box-26-ns-ex-b)</span>. If $(7,6)$ could enter, $3$ units would travel from $1$ to $6$ through the artificial node, at cost $29$: not a flow of $G$.
 
 !!! chiave ""
 

@@ -149,7 +149,7 @@ title: "Prim's algorithm"
     </tr>
     </table></div>
 
-    At iteration $1$ the label of $2$ drops from $4$ to $3$, because $w_{32}=3<4$; at iteration $3$ the label of $5$ drops from $8$ to $2$. The figure shows the state after iteration $2$: the cut $\delta(\{1,2,3\})$ is crossed by $\{2,4\}$, $\{3,4\}$, $\{3,5\}$, and the next edge is $\{3,4\}$, with $d(4)=5$.
+    At iteration $1$ the label of $2$ drops from $4$ to $3$, because $w_{3,2}=3<4$; at iteration $3$ the label of $5$ drops from $8$ to $2$. The figure shows the state after iteration $2$: the cut $\delta(\{1,2,3\})$ is crossed by $\{2,4\}$, $\{3,4\}$, $\{3,5\}$, and the next edge is $\{3,4\}$, with $d(4)=5$.
 
     ![Figure 5](../../img/minimum-spanning-trees/fig05.svg){ .fig loading=lazy  }
 

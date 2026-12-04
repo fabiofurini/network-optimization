@@ -130,7 +130,7 @@ title: "A capacitated example with a degenerate pivot"
     </tr>
     </table></div>
 
-    - The only eligible arc is $e=(3,5) \in U$, with $\bar{c}_{35}=3$: $C$ is traversed against it, with $p=5$ and $q=3$.
+    - The only eligible arc is $e=(3,5) \in U$, with $\bar{c}_{3,5}=3$: $C$ is traversed against it, with $p=5$ and $q=3$.
 
     - The tree paths to the root are $3,1,2,4,6$ and $5,4,6$: the apex is $w=4$, and $C$ is $4,5,3,1,2,4$.
 
@@ -163,7 +163,7 @@ title: "A capacitated example with a degenerate pivot"
 
     - $\theta=1$, and the blocking arc $(2,4)$, forward, leaves the tree and goes to $U$. One unit moves from the path $1,3,5,4$ to the path $1,2,4$, and the cost becomes $63-1 \cdot 3=60$.
 
-    - Removing $(2,4)$ cuts off $S=\{1,2,3\}$, which contains $k=3$: these potentials change by $\bar{c}_{35}=3$.
+    - Removing $(2,4)$ cuts off $S=\{1,2,3\}$, which contains $k=3$: these potentials change by $\bar{c}_{3,5}=3$.
 
     ![Figure 6](../../img/network-simplex/fig06.svg){ .fig loading=lazy  }
 
@@ -220,13 +220,13 @@ title: "A capacitated example with a degenerate pivot"
     </tr>
     </table></div>
 
-    The arcs of $L$ have $\bar{c}_{32}=2>0$ and $\bar{c}_{43}=11>0$, the arcs of $U$ have $\bar{c}_{24}=-3<0$ and $\bar{c}_{56}=-7<0$: <code>STOP</code>. The flow is the unique optimal flow of Chapter 4, with value $60$, and the potentials are those of its certificate.
+    The arcs of $L$ have $\bar{c}_{3,2}=2>0$ and $\bar{c}_{4,3}=11>0$, the arcs of $U$ have $\bar{c}_{2,4}=-3<0$ and $\bar{c}_{5,6}=-7<0$: <code>STOP</code>. The flow is the unique optimal flow of Chapter 4, with value $60$, and the potentials are those of its certificate.
 
     ![Figure 7](../../img/network-simplex/fig07.svg){ .fig loading=lazy  }
 
 - The three tree structures are strongly feasible. In the second one the basic arc $(1,3)$ is at its capacity and points away from the root, as the definition requires.
 
-- The degenerate pivot does not lower the cost: it only replaces $(3,2)$ with $(1,3)$ in the basis. It comes first because the entering rule prefers $|\bar{c}_{13}|=2$ to $|\bar{c}_{35}|=1$.
+- The degenerate pivot does not lower the cost: it only replaces $(3,2)$ with $(1,3)$ in the basis. It comes first because the entering rule prefers $|\bar{c}_{1,3}|=2$ to $|\bar{c}_{3,5}|=1$.
 
 - Gurobi confirms the optimal value $60$, and enumerating the feasible tree structures gives the same unique optimum.
 

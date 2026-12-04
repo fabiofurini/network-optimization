@@ -1154,7 +1154,7 @@ title: "Exercises · Minimum cost flow"
     2. By the lemma on the difference of two feasible flows, $\vet{y}$ is positive on the forward arc $(i,j)$ with $y_{ij}=\tilde{x}_{ij}-x^0_{ij}$ when $\tilde{x}_{ij}>x^0_{ij}$, and on the backward arc $(j,i)$ with $y_{ji}=x^0_{ij}-\tilde{x}_{ij}$ when $\tilde{x}_{ij}<x^0_{ij}$:
 
         $$
-        y_{12}=3,\qquad y_{24}=1,\qquad y_{25}=3,\qquad y_{32}=1,\qquad y_{41}=3,\qquad y_{43}=1,\qquad y_{54}=3.
+        y_{1,2}=3,\quad y_{2,4}=1,\quad y_{2,5}=3,\quad y_{3,2}=1,\quad y_{4,1}=3,\quad y_{4,3}=1,\quad y_{5,4}=3.
         $$
 
         Starting from the first arc with $y>0$ and leaving every node along its arc with $y>0$ of smallest head:

@@ -100,12 +100,12 @@ title: "Cuts"
     - For $S=\{1,2,3\}$ the forward arcs are $(2,4)$, $(3,5)$ and the backward arc is $(4,3)$. With the flow $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 5.1](the-maximum-flow-problem.md#box-2-mf-ex-ref)</span>,
 
         $$
-        \bar{x}_{24}+\bar{x}_{35}-\bar{x}_{43}=3+2-2=3=v, \qquad u(S,N \setminus S)=u_{24}+u_{35}=3+4=7 .
+        \bar{x}_{2,4}+\bar{x}_{3,5}-\bar{x}_{4,3}=3+2-2=3=v, \qquad u(S,N \setminus S)=u_{2,4}+u_{3,5}=3+4=7 .
         $$
 
 !!! attenzione "The capacity of a cut"
 
-    The capacity $u(S,N \setminus S)$ adds up the capacities of the forward arcs only. For $S=\{1,2,3\}$ it is $u_{24}+u_{35}=7$; adding the capacity of the backward arc $(4,3)$ would give $9$, which bounds nothing. A flow on a backward arc brings units back into $S$ and lowers the net flow across the cut.
+    The capacity $u(S,N \setminus S)$ adds up the capacities of the forward arcs only. For $S=\{1,2,3\}$ it is $u_{2,4}+u_{3,5}=7$; adding the capacity of the backward arc $(4,3)$ would give $9$, which bounds nothing. A flow on a backward arc brings units back into $S$ and lowers the net flow across the cut.
 
 !!! chiave ""
 

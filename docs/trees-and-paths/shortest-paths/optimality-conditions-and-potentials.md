@@ -109,7 +109,7 @@ title: "Optimality conditions and potentials"
 
     - All reduced costs are non-negative, and the tight arcs are the arcs of the shortest path tree. The path $1,3,2,4,6$ is tight, so it is shortest, with length $\pi_1-\pi_6=13$.
 
-    - The tree of the breadth-first search, $(1,2)$, $(1,3)$, $(2,4)$, $(3,5)$, $(4,6)$, gives the labels $(0,7,2,10,10,15)$. With their potentials, $\bar{c}_{32}=3-(-2)+(-7)=-2<0$: the potentials are not feasible, and entering node $2$ through $(3,2)$ shortens its path by $2$.
+    - The tree of the breadth-first search, $(1,2)$, $(1,3)$, $(2,4)$, $(3,5)$, $(4,6)$, gives the labels $(0,7,2,10,10,15)$. With their potentials, $\bar{c}_{3,2}=3-(-2)+(-7)=-2<0$: the potentials are not feasible, and entering node $2$ through $(3,2)$ shortens its path by $2$.
 
 !!! chiave ""
 

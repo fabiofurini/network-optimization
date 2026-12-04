@@ -93,10 +93,10 @@ title: "The max-flow min-cut theorem"
     </tr>
     </table></div>
 
-    is feasible, with value $\tilde{x}_{12}+\tilde{x}_{13}=7$. For $S=\{1,2\}$ the forward arcs $(1,3)$, $(2,4)$ are saturated and the backward arc $(3,2)$ is empty, so
+    is feasible, with value $\tilde{x}_{1,2}+\tilde{x}_{1,3}=7$. For $S=\{1,2\}$ the forward arcs $(1,3)$, $(2,4)$ are saturated and the backward arc $(3,2)$ is empty, so
 
     $$
-    u(S,N \setminus S)=u_{13}+u_{24}=4+3=7=v .
+    u(S,N \setminus S)=u_{1,3}+u_{2,4}=4+3=7=v .
     $$
 
     By <span style="color:#1971c2">[Theorem 5.8](#box-12-mf-th-mfmc)</span>, $\tilde{\vet{x}}$ is a maximum flow, $\tilde{v}=7$, and $(\{1,2\},\{3,4,5,6\})$ is a minimum cut. In $G(\tilde{\vet{x}})$ the nodes reachable from $1$ are exactly $1$ and $2$. In the figure, $S$ is shaded and the forward arcs of the cut are green.
@@ -107,13 +107,13 @@ title: "The max-flow min-cut theorem"
 
     $$
     \begin{aligned}
-    S=\{1,2\}: &\quad x_{13}=4,~ x_{24}=3,~ x_{32}=0,\\
-    S=\{1,2,3\}: &\quad x_{35}=4,~ x_{43}=0,\\
-    S=\{1,2,3,4,5\}: &\quad x_{46}=4,~ x_{56}=3.
+    S=\{1,2\}: &\quad x_{1,3}=4,~ x_{2,4}=3,~ x_{3,2}=0,\\
+    S=\{1,2,3\}: &\quad x_{3,5}=4,~ x_{4,3}=0,\\
+    S=\{1,2,3,4,5\}: &\quad x_{4,6}=4,~ x_{5,6}=3.
     \end{aligned}
     $$
 
-    Conservation at nodes $1$ and $4$ then gives $x_{12}=7-x_{13}=3$ and $x_{54}=x_{43}+x_{46}-x_{24}=1$: $\tilde{\vet{x}}$ is the unique maximum flow, while the minimum cut is not unique.
+    Conservation at nodes $1$ and $4$ then gives $x_{1,2}=7-x_{1,3}=3$ and $x_{5,4}=x_{4,3}+x_{4,6}-x_{2,4}=1$: $\tilde{\vet{x}}$ is the unique maximum flow, while the minimum cut is not unique.
 
 !!! attenzione "Saturated arcs and cuts"
 

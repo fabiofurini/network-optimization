@@ -127,15 +127,15 @@ title: "The linear programming formulation"
 
     We solve the models with the lengths of <span style="color:#1971c2">[Example 3.1](shortest-path-problems.md#box-2-sp-ex-ref)</span>, $s=1$ and $t=6$ (values checked with Gurobi).
 
-    - $\mathrm{SP}(1,6)$: $z(\mathrm{SP}(1,6))=13$, with $x_{13}=x_{32}=x_{24}=x_{46}=1$ and all other variables $0$: the path $1,3,2,4,6$. The dual value is $\pi_1-\pi_6=13$.
+    - $\mathrm{SP}(1,6)$: $z(\mathrm{SP}(1,6))=13$, with $x_{1,3}=x_{3,2}=x_{2,4}=x_{4,6}=1$ and all other variables $0$: the path $1,3,2,4,6$. The dual value is $\pi_1-\pi_6=13$.
 
     - $\mathrm{SP}(1)$: $z(\mathrm{SP}(1))=0+5+2+8+10+13=38$, with the flows on the shortest path tree
 
         $$
-        x_{13}=5, \qquad x_{32}=3, \qquad x_{24}=2, \qquad x_{46}=1, \qquad x_{35}=1 .
+        x_{1,3}=5, \qquad x_{3,2}=3, \qquad x_{2,4}=2, \qquad x_{4,6}=1, \qquad x_{3,5}=1 .
         $$
 
-        For example $T_3=\{2,3,4,5,6\}$, so $x_{13}=5$; the cost is $2\cdot 5+3\cdot 3+3\cdot 2+5+8=38$. The optimal duals, normalized with $\pi_1=0$, are $\vet{\pi}=(0,-5,-2,-8,-10,-13)$.
+        For example $T_3=\{2,3,4,5,6\}$, so $x_{1,3}=5$; the cost is $2\cdot 5+3\cdot 3+3\cdot 2+5+8=38$. The optimal duals, normalized with $\pi_1=0$, are $\vet{\pi}=(0,-5,-2,-8,-10,-13)$.
 
     - With the lengths $d''$ of <span style="color:#1971c2">[Example 3.2](shortest-path-problems.md#box-5-sp-ex-negcycle)</span> the model $\mathrm{SP}(1,6)$ is unbounded: each unit of flow around the cycle $3,5,4,3$ lowers the value by $1$.
 

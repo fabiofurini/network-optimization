@@ -64,7 +64,7 @@ title: "Unbalanced instances"
 
     - The balanced network adds node $7$ with $b_7=-2$, and the arcs $(1,7)$ and $(2,7)$ with cost $0$ and capacity $+\infty$ (dashed in the figure).
 
-    - Its optimal flow, computed with Gurobi, ships all the $4$ units of node $2$ and only $3$ units of node $1$: $x_{17}=2$, $x_{27}=0$, with optimal value $56$.
+    - Its optimal flow, computed with Gurobi, ships all the $4$ units of node $2$ and only $3$ units of node $1$: $x_{1,7}=2$, $x_{2,7}=0$, with optimal value $56$.
 
     ![Figure 2](../../img/network-flow-models/fig02.svg){ .fig loading=lazy  }
 

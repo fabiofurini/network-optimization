@@ -74,12 +74,12 @@ title: "Basic solutions"
 
     In <span style="color:#1971c2">[Example 7.1](the-transportation-problem.md#box-3-ta-ex-tp)</span> a basis has $m+n-1=3+4-1=6$ cells.
 
-    - The cells $(1,4)$, $(1,5)$, $(2,4)$, $(2,5)$, $(3,6)$, $(3,7)$ are not a basis: $(1,4)$, $(2,4)$, $(2,5)$, $(1,5)$ form the cycle $1,4,2,5,1$, and indeed $\mat{A}_{14}-\mat{A}_{24}+\mat{A}_{25}-\mat{A}_{15}=\vet{0}$ for their columns $\mat{A}_{ij}$.
+    - The cells $(1,4)$, $(1,5)$, $(2,4)$, $(2,5)$, $(3,6)$, $(3,7)$ are not a basis: $(1,4)$, $(2,4)$, $(2,5)$, $(1,5)$ form the cycle $1,4,2,5,1$, and indeed $\mat{A}_{1,4}-\mat{A}_{2,4}+\mat{A}_{2,5}-\mat{A}_{1,5}=\vet{0}$ for their columns $\mat{A}_{ij}$.
 
-    - The cells $(1,4)$, $(1,5)$, $(1,6)$, $(1,7)$, $(2,7)$, $(3,7)$ form a spanning tree. Its leaves $2,3,4,5,6$ fix $x_{27}=30$, $x_{37}=30$, $x_{14}=10$, $x_{15}=25$, $x_{16}=15$; then the row of origin $1$ gives
+    - The cells $(1,4)$, $(1,5)$, $(1,6)$, $(1,7)$, $(2,7)$, $(3,7)$ form a spanning tree. Its leaves $2,3,4,5,6$ fix $x_{2,7}=30$, $x_{3,7}=30$, $x_{1,4}=10$, $x_{1,5}=25$, $x_{1,6}=15$; then the row of origin $1$ gives
 
         $$
-        x_{17}=30-10-25-15=-20 .
+        x_{1,7}=30-10-25-15=-20 .
         $$
 
         The basic solution exists, but it is not feasible.

@@ -120,25 +120,25 @@ title: "Exercises · The network simplex"
         <tr>
         <td><span class="arithmatex">\(2\)</span></td>
         <td><span class="arithmatex">\((2,4)\)</span></td>
-        <td><span class="arithmatex">\(x_{24}=\hat{b}_{2}=2\)</span></td>
+        <td><span class="arithmatex">\(x_{2,4}=\hat{b}_{2}=2\)</span></td>
         <td><span class="arithmatex">\(\hat{b}_{4}=-8+2=-6\)</span></td>
         </tr>
         <tr>
         <td><span class="arithmatex">\(3\)</span></td>
         <td><span class="arithmatex">\((1,3)\)</span></td>
-        <td><span class="arithmatex">\(x_{13}=-\hat{b}_{3}=2\)</span></td>
+        <td><span class="arithmatex">\(x_{1,3}=-\hat{b}_{3}=2\)</span></td>
         <td><span class="arithmatex">\(\hat{b}_{1}=7-2=5\)</span></td>
         </tr>
         <tr>
         <td><span class="arithmatex">\(1\)</span></td>
         <td><span class="arithmatex">\((1,4)\)</span></td>
-        <td><span class="arithmatex">\(x_{14}=\hat{b}_{1}=5\)</span></td>
+        <td><span class="arithmatex">\(x_{1,4}=\hat{b}_{1}=5\)</span></td>
         <td><span class="arithmatex">\(\hat{b}_{4}=-6+5=-1\)</span></td>
         </tr>
         <tr>
         <td><span class="arithmatex">\(4\)</span></td>
         <td><span class="arithmatex">\((5,4)\)</span></td>
-        <td><span class="arithmatex">\(x_{54}=-\hat{b}_{4}=1\)</span></td>
+        <td><span class="arithmatex">\(x_{5,4}=-\hat{b}_{4}=1\)</span></td>
         <td><span class="arithmatex">\(\hat{b}_{5}=1-1=0\)</span></td>
         </tr>
         </table></div>
@@ -181,7 +181,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-    3. Every tree arc has $0 \le x_{ij} \le u_{ij}$, so the tree structure is feasible. The tree arc $(2,4)$ has $x_{24}=2$, at a bound: the tree structure is degenerate. Its cost is
+    3. Every tree arc has $0 \le x_{ij} \le u_{ij}$, so the tree structure is feasible. The tree arc $(2,4)$ has $x_{2,4}=2$, at a bound: the tree structure is degenerate. Its cost is
 
         $$
         1 \cdot 2+7 \cdot 5+1 \cdot 2+6 \cdot 5+7 \cdot 4+1 \cdot 1=98 .
@@ -280,7 +280,7 @@ title: "Exercises · The network simplex"
 
     2. Compute the reduced costs of the nonbasic arcs. Is the tree solution optimal? Is it the unique optimum?
 
-    3. Write the fundamental cycle of $(4,3)$, traversed in its direction, and check that its cost equals $\bar{c}_{43}$.
+    3. Write the fundamental cycle of $(4,3)$, traversed in its direction, and check that its cost equals $\bar{c}_{4,3}$.
 
     4. Give an optimal solution $(\vet{\pi},\vet{\alpha})$ of the dual model of [Chapter 4 «Network flow models»](https://fabiofurini.github.io/network-optimization/flows/network-flow-models/), with $\alpha_{ij}=\max\{0,-\bar{c}_{ij}\}$, and check that the dual value equals the cost of the flow.
 
@@ -292,8 +292,8 @@ title: "Exercises · The network simplex"
 
         $$
         \begin{gathered}
-        \pi_{1}=\pi_{5}-c_{51}=-6, \qquad \pi_{2}=\pi_{5}-c_{52}=-4, \qquad \pi_{3}=\pi_{1}-c_{13}=-12\\
-        \pi_{4}=\pi_{2}+c_{42}=0 .
+        \pi_{1}=\pi_{5}-c_{5,1}=-6, \qquad \pi_{2}=\pi_{5}-c_{5,2}=-4, \qquad \pi_{3}=\pi_{1}-c_{1,3}=-12\\
+        \pi_{4}=\pi_{2}+c_{4,2}=0 .
         \end{gathered}
         $$
 
@@ -348,17 +348,17 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        The arcs of $L$ have $\bar{c}_{21}=5, \bar{c}_{54}=7$, all positive, and the arcs of $U$ have $\bar{c}_{23}=-2, \bar{c}_{43}=-8$, all negative. By (N3) the tree solution is optimal, with cost $80$, and it is the unique optimum because the inequalities are strict (Gurobi confirms the value).
+        The arcs of $L$ have $\bar{c}_{2,1}=5, \bar{c}_{5,4}=7$, all positive, and the arcs of $U$ have $\bar{c}_{2,3}=-2, \bar{c}_{4,3}=-8$, all negative. By (N3) the tree solution is optimal, with cost $80$, and it is the unique optimum because the inequalities are strict (Gurobi confirms the value).
 
         ![Figure 4](../img/ex-network-simplex/fig04.svg){ .fig loading=lazy  }
 
     3. The cycle is $4,3,1,5,2,4$: $(4,3)$ forward, $(1,3)$ backward, $(5,1)$ backward, $(5,2)$ forward, $(4,2)$ backward. Its cost is
 
         $$
-        c_{43}-c_{13}-c_{51}+c_{52}-c_{42}=4-6-6+4-4=-8=\bar{c}_{43} .
+        c_{4,3}-c_{1,3}-c_{5,1}+c_{5,2}-c_{4,2}=4-6-6+4-4=-8=\bar{c}_{4,3} .
         $$
 
-    4. With $\alpha_{ij}=\max\{0,-\bar{c}_{ij}\}$ the dual constraints $\pi_i-\pi_j-\alpha_{ij} \le c_{ij}$ hold, and $\alpha_{ij}>0$ only on the arcs of $U$: $\alpha_{23}=2$, $\alpha_{43}=8$. The dual value is
+    4. With $\alpha_{ij}=\max\{0,-\bar{c}_{ij}\}$ the dual constraints $\pi_i-\pi_j-\alpha_{ij} \le c_{ij}$ hold, and $\alpha_{ij}>0$ only on the arcs of $U$: $\alpha_{2,3}=2$, $\alpha_{4,3}=8$. The dual value is
 
         $$
         \sum_{i \in N} b_i\pi_i-\sum_{(i,j) \in A} u_{ij}\alpha_{ij}=102-22=80,
@@ -511,7 +511,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(2,4)$ and $(6,2)$; the entering arc is $e=(6,2)$, with $\bar{c}_{62}=-4$, in $L$: $C$ follows it.
+        - The eligible arcs are $(2,4)$ and $(6,2)$; the entering arc is $e=(6,2)$, with $\bar{c}_{6,2}=-4$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $6$ and $2,1,6$: the apex is $w=6$, and $C$ is $6,2,1,6$.
 
@@ -538,7 +538,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=4$: the only blocking arc is $(1,2)$; it leaves the tree, to $L$. The cost becomes $83-4 \cdot 4=67$.
 
-        - Removing $(1,2)$ cuts off $S=\{2,3,4,5\}$, which contains $l=2$: these potentials change by $-\bar{c}_{62}=4$.
+        - Removing $(1,2)$ cuts off $S=\{2,3,4,5\}$, which contains $l=2$: these potentials change by $-\bar{c}_{6,2}=4$.
 
         <strong>Iteration 2</strong><br> The potentials are $\vet{\pi}=(-5,-2,-6,-10,-12,0)$ and the cost is $67$.
 
@@ -593,7 +593,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The only eligible arc is $e=(2,4)$, with $\bar{c}_{24}=-1$, in $L$: $C$ follows it.
+        - The only eligible arc is $e=(2,4)$, with $\bar{c}_{2,4}=-1$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $2,6$ and $4,3,2,6$: the apex is $w=2$, and $C$ is $2,4,3,2$.
 
@@ -620,7 +620,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=2$: the only blocking arc is $(3,4)$; it leaves the tree, to $L$. The cost becomes $67-2 \cdot 1=65$.
 
-        - Removing $(3,4)$ cuts off $S=\{4\}$, which contains $l=4$: these potentials change by $-\bar{c}_{24}=1$.
+        - Removing $(3,4)$ cuts off $S=\{4\}$, which contains $l=4$: these potentials change by $-\bar{c}_{2,4}=1$.
 
         <strong>Iteration 3</strong><br> The potentials are $\vet{\pi}=(-5,-2,-6,-9,-12,0)$ and the cost is $65$.
 
@@ -820,7 +820,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        Its cost is $121$. The tree arcs at a bound are: $(1,4)$, with $x_{14}=0$, points towards the root; $(1,2)$, with $x_{12}=5=u_{12}$, points away from the root. By (N5) the tree structure is strongly feasible.
+        Its cost is $121$. The tree arcs at a bound are: $(1,4)$, with $x_{1,4}=0$, points towards the root; $(1,2)$, with $x_{1,2}=5=u_{1,2}$, points away from the root. By (N5) the tree structure is strongly feasible.
 
     2. <strong>Iteration 1</strong><br> The potentials are $\vet{\pi}=(9,3,16,7,0)$ and the cost is $121$.
 
@@ -871,7 +871,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The only eligible arc is $e=(5,3)$, with $\bar{c}_{53}=22$, in $U$: $C$ is traversed against it.
+        - The only eligible arc is $e=(5,3)$, with $\bar{c}_{5,3}=22$, in $U$: $C$ is traversed against it.
 
         - The tree paths to the root are $5$ and $3,1,4,5$: the apex is $w=5$, and $C$ is $5,4,1,3,5$.
 
@@ -901,7 +901,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=0$: the only blocking arc is $(1,4)$; it leaves the tree, to $L$. The pivot is degenerate, and the cost stays $121$.
 
-        - Removing $(1,4)$ cuts off $S=\{1,2,3\}$, which contains $l=3$: these potentials change by $-\bar{c}_{53}=-22$.
+        - Removing $(1,4)$ cuts off $S=\{1,2,3\}$, which contains $l=3$: these potentials change by $-\bar{c}_{5,3}=-22$.
 
         <strong>Iteration 2</strong><br> The potentials are $\vet{\pi}=(-13,-19,-6,7,0)$ and the cost is $121$.
 
@@ -952,7 +952,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(1,5)$ and $(3,4)$; the entering arc is $e=(1,5)$, with $\bar{c}_{15}=19$, in $U$: $C$ is traversed against it.
+        - The eligible arcs are $(1,5)$ and $(3,4)$; the entering arc is $e=(1,5)$, with $\bar{c}_{1,5}=19$, in $U$: $C$ is traversed against it.
 
         - The tree paths to the root are $1,3,5$ and $5$: the apex is $w=5$, and $C$ is $5,1,3,5$.
 
@@ -979,7 +979,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=2$: the only blocking arc is $(5,3)$; it leaves the tree, to $L$. The cost becomes $121-2 \cdot 19=83$.
 
-        - Removing $(5,3)$ cuts off $S=\{1,2,3\}$, which contains $k=1$: these potentials change by $\bar{c}_{15}=19$.
+        - Removing $(5,3)$ cuts off $S=\{1,2,3\}$, which contains $k=1$: these potentials change by $\bar{c}_{1,5}=19$.
 
         <strong>Iteration 3</strong><br> The potentials are $\vet{\pi}=(6,0,13,7,0)$ and the cost is $83$.
 
@@ -1194,7 +1194,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        The tree arcs at a bound are: $(6,1)$, with $x_{61}=5=u_{61}$, points away from the root; $(2,3)$, with $x_{23}=0$, points towards the root; $(1,3)$, with $x_{13}=3=u_{13}$, points away from the root. By (N5) the tree structure is strongly feasible.
+        The tree arcs at a bound are: $(6,1)$, with $x_{6,1}=5=u_{6,1}$, points away from the root; $(2,3)$, with $x_{2,3}=0$, points towards the root; $(1,3)$, with $x_{1,3}=3=u_{1,3}$, points away from the root. By (N5) the tree structure is strongly feasible.
 
     2. The potentials are $\vet{\pi}=(-7,-8,-9,-1,-15,0)$ and the cost is $125$.
 
@@ -1249,7 +1249,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        The eligible arcs are $(5,3)$, $(5,4)$ and $(6,2)$; the entering arc is $e=(5,4)$, with $\bar{c}_{54}=22$.
+        The eligible arcs are $(5,3)$, $(5,4)$ and $(6,2)$; the entering arc is $e=(5,4)$, with $\bar{c}_{5,4}=22$.
 
     3. The tree paths to the root are $5,1,6$ and $4,2,3,1,6$: the apex is $w=1$, and $C$ is $1,3,2,4,5,1$.
 
@@ -1280,7 +1280,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        Hence $\theta=0$, and the blocking arcs are $(1,3)$ and $(2,3)$, in this order from the apex: the leaving arc is $(2,3)$, and it goes to $L$. The flow does not change, and the new tree is $T'=\{(1,3),(1,5),(4,2),(5,4),(6,1)\}$. The tree arcs at a bound are: $(6,1)$, with $x_{61}=5=u_{61}$, points away from the root; $(1,3)$, with $x_{13}=3=u_{13}$, points away from the root; $(5,4)$, with $x_{54}=3=u_{54}$, points away from the root. By (N5) the tree structure is strongly feasible.
+        Hence $\theta=0$, and the blocking arcs are $(1,3)$ and $(2,3)$, in this order from the apex: the leaving arc is $(2,3)$, and it goes to $L$. The flow does not change, and the new tree is $T'=\{(1,3),(1,5),(4,2),(5,4),(6,1)\}$. The tree arcs at a bound are: $(6,1)$, with $x_{6,1}=5=u_{6,1}$, points away from the root; $(1,3)$, with $x_{1,3}=3=u_{1,3}$, points away from the root; $(5,4)$, with $x_{5,4}=3=u_{5,4}$, points away from the root. By (N5) the tree structure is strongly feasible.
 
     4. With $(1,3)$ leaving, the tree would be $\{(1,5),(2,3),(4,2),(5,4),(6,1)\}$, and the arc $(2,3)$ has zero flow and points away from the root: by (N5) this tree structure is not strongly feasible.
 
@@ -1350,7 +1350,7 @@ title: "Exercises · The network simplex"
 
     We use the rules (N1)–(N6) of the box at the beginning of these exercises.
 
-    1. The artificial node is $6$, with $b_{6}=0$, and the artificial arcs are $(1,6)$, $(6,2)$, $(3,6)$, $(6,4)$ and $(6,5)$, with capacity $+\infty$ and cost $1$ (the arcs of $A$ cost $0$). The initial tree is formed by the artificial arcs, with flows $x_{16}=4$, $x_{62}=4$, $x_{36}=3$, $x_{64}=1$, $x_{65}=2$, and $z_0=14$. The root is $6$, and the potentials are $\vet{\pi}=(1,-1,1,-1,-1,0)$: $1$ for the arcs $(i,6)$, $-1$ for the arcs $(6,i)$.
+    1. The artificial node is $6$, with $b_{6}=0$, and the artificial arcs are $(1,6)$, $(6,2)$, $(3,6)$, $(6,4)$ and $(6,5)$, with capacity $+\infty$ and cost $1$ (the arcs of $A$ cost $0$). The initial tree is formed by the artificial arcs, with flows $x_{1,6}=4$, $x_{6,2}=4$, $x_{3,6}=3$, $x_{6,4}=1$, $x_{6,5}=2$, and $z_0=14$. The root is $6$, and the potentials are $\vet{\pi}=(1,-1,1,-1,-1,0)$: $1$ for the arcs $(i,6)$, $-1$ for the arcs $(6,i)$.
 
         ![Figure 11](../img/ex-network-simplex/fig11.svg){ .fig loading=lazy  }
 
@@ -1417,7 +1417,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(1,4)$, $(1,5)$ and $(3,2)$; the entering arc is $e=(1,4)$, with $\bar{c}_{14}=-2$, in $L$: $C$ follows it.
+        - The eligible arcs are $(1,4)$, $(1,5)$ and $(3,2)$; the entering arc is $e=(1,4)$, with $\bar{c}_{1,4}=-2$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $1,6$ and $4,6$: the apex is $w=6$, and $C$ is $6,1,4,6$.
 
@@ -1444,7 +1444,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=1$: the only blocking arc is $(6,4)$; it leaves the tree, to $L$. The cost becomes $14-1 \cdot 2=12$.
 
-        - Removing $(6,4)$ cuts off $S=\{4\}$, which contains $l=4$: these potentials change by $-\bar{c}_{14}=2$.
+        - Removing $(6,4)$ cuts off $S=\{4\}$, which contains $l=4$: these potentials change by $-\bar{c}_{1,4}=2$.
 
         <strong>Iteration 2</strong><br> The potentials are $\vet{\pi}=(1,-1,1,1,-1,0)$ and the cost $z_0$ is $12$.
 
@@ -1507,7 +1507,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(1,5)$ and $(3,2)$; the entering arc is $e=(1,5)$, with $\bar{c}_{15}=-2$, in $L$: $C$ follows it.
+        - The eligible arcs are $(1,5)$ and $(3,2)$; the entering arc is $e=(1,5)$, with $\bar{c}_{1,5}=-2$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $1,6$ and $5,6$: the apex is $w=6$, and $C$ is $6,1,5,6$.
 
@@ -1534,7 +1534,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=2$: the only blocking arc is $(6,5)$; it leaves the tree, to $L$. The cost becomes $12-2 \cdot 2=8$.
 
-        - Removing $(6,5)$ cuts off $S=\{5\}$, which contains $l=5$: these potentials change by $-\bar{c}_{15}=2$.
+        - Removing $(6,5)$ cuts off $S=\{5\}$, which contains $l=5$: these potentials change by $-\bar{c}_{1,5}=2$.
 
         <strong>Iteration 3</strong><br> The potentials are $\vet{\pi}=(1,-1,1,1,1,0)$ and the cost $z_0$ is $8$.
 
@@ -1597,7 +1597,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(3,2)$ and $(5,2)$; the entering arc is $e=(3,2)$, with $\bar{c}_{32}=-2$, in $L$: $C$ follows it.
+        - The eligible arcs are $(3,2)$ and $(5,2)$; the entering arc is $e=(3,2)$, with $\bar{c}_{3,2}=-2$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $3,6$ and $2,6$: the apex is $w=6$, and $C$ is $6,3,2,6$.
 
@@ -1624,7 +1624,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=3$: the only blocking arc is $(3,6)$; it leaves the tree, to $L$. The cost becomes $8-3 \cdot 2=2$.
 
-        - Removing $(3,6)$ cuts off $S=\{3\}$, which contains $k=3$: these potentials change by $\bar{c}_{32}=-2$.
+        - Removing $(3,6)$ cuts off $S=\{3\}$, which contains $k=3$: these potentials change by $\bar{c}_{3,2}=-2$.
 
         <strong>Iteration 4</strong><br> The potentials are $\vet{\pi}=(1,-1,-1,1,1,0)$ and the cost $z_0$ is $2$.
 
@@ -1687,7 +1687,7 @@ title: "Exercises · The network simplex"
         </tr>
         </table></div>
 
-        - The eligible arcs are $(4,3)$ and $(5,2)$; the entering arc is $e=(4,3)$, with $\bar{c}_{43}=-2$, in $L$: $C$ follows it.
+        - The eligible arcs are $(4,3)$ and $(5,2)$; the entering arc is $e=(4,3)$, with $\bar{c}_{4,3}=-2$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $4,1,6$ and $3,2,6$: the apex is $w=6$, and $C$ is $6,1,4,3,2,6$.
 
@@ -1720,7 +1720,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=1$: the blocking arcs are $(1,6)$ and $(6,2)$, and the last one from the apex is $(6,2)$; it leaves the tree, to $L$. The cost becomes $2-1 \cdot 2=0$.
 
-        - Removing $(6,2)$ cuts off $S=\{2,3\}$, which contains $l=3$: these potentials change by $-\bar{c}_{43}=2$.
+        - Removing $(6,2)$ cuts off $S=\{2,3\}$, which contains $l=3$: these potentials change by $-\bar{c}_{4,3}=2$.
 
         <strong>Iteration 5</strong><br> The potentials are $\vet{\pi}=(1,1,1,1,1,0)$ and the cost $z_0$ is $0$.
 
@@ -1850,7 +1850,7 @@ title: "Exercises · The network simplex"
 
         The arcs $(6,2)$, $(6,4)$ and $(6,5)$ violate (N3) but are frozen and cannot enter.
 
-        - The only eligible arc is $e=(5,2)$, with $\bar{c}_{52}=-4$, in $L$: $C$ follows it.
+        - The only eligible arc is $e=(5,2)$, with $\bar{c}_{5,2}=-4$, in $L$: $C$ follows it.
 
         - The tree paths to the root are $5,1,6$ and $2,3,4,1,6$: the apex is $w=1$, and $C$ is $1,5,2,3,4,1$.
 
@@ -1883,7 +1883,7 @@ title: "Exercises · The network simplex"
 
         - $\theta=1$: the blocking arcs are $(1,5)$ and $(4,3)$, and the last one from the apex is $(4,3)$; it leaves the tree, to $L$. The cost becomes $61-1 \cdot 4=57$.
 
-        - Removing $(4,3)$ cuts off $S=\{2,3\}$, which contains $l=2$: these potentials change by $-\bar{c}_{52}=4$.
+        - Removing $(4,3)$ cuts off $S=\{2,3\}$, which contains $l=2$: these potentials change by $-\bar{c}_{5,2}=4$.
 
         <strong>Iteration 2</strong><br> The potentials are $\vet{\pi}=(0,-15,-9,-8,-8,0)$ and the cost is $57$.
 

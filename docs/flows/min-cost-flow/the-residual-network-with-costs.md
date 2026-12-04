@@ -178,7 +178,7 @@ title: "The residual network with costs"
         c(W)=-5-3-3=-11, \qquad r(W)=\min\{3,4,1\}=1.
         $$
 
-    - Augmenting by $\theta=1$ decreases $x_{54}$, $x_{35}$ and $x_{43}$ by one unit. The new flow $\vet{x}^1=(1,4,4,1,3,0,3,2,1)$ is feasible and costs $80-11=69$: the unit that went around the directed cycle $3,5,4,3$ of $G$ cost $11$ and delivered nothing.
+    - Augmenting by $\theta=1$ decreases $x_{5,4}$, $x_{3,5}$ and $x_{4,3}$ by one unit. The new flow $\vet{x}^1=(1,4,4,1,3,0,3,2,1)$ is feasible and costs $80-11=69$: the unit that went around the directed cycle $3,5,4,3$ of $G$ cost $11$ and delivered nothing.
 
 !!! chiave ""
 

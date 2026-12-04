@@ -130,7 +130,7 @@ title: "The Ford–Fulkerson algorithm"
 
     $$
     \begin{array}{c|ccccccccc}
-    \hline {k} & {x_{12}} & {x_{13}} & {x_{24}} & {x_{32}} & {x_{35}} & {x_{43}} & {x_{46}} & {x_{54}} & {x_{56}} \\
+    \hline {k} & {x_{1,2}} & {x_{1,3}} & {x_{2,4}} & {x_{3,2}} & {x_{3,5}} & {x_{4,3}} & {x_{4,6}} & {x_{5,4}} & {x_{5,6}} \\
     \hline {0} & {0} & {0} & {0} & {0} & {0} & {0} & {0} & {0} & {0} \\
     {1} & {2} & {0} & {2} & {0} & {2} & {2} & {0} & {0} & {2} \\
     {2} & {3} & {0} & {3} & {0} & {2} & {2} & {1} & {0} & {2} \\
@@ -145,7 +145,7 @@ title: "The Ford–Fulkerson algorithm"
 
     - After iteration $2$ the flow is $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 5.1](the-maximum-flow-problem.md#box-2-mf-ex-ref)</span>, and iteration $3$ is the augmentation of <span style="color:#1971c2">[Example 5.3](the-residual-network.md#box-10-mf-ex-residual)</span>: the backward arc $(3,4)$ cancels the two units sent on $(4,3)$ in iteration $1$.
 
-    - The sixth search labels only the nodes $1$ and $2$, and the algorithm stops: the flow is $\tilde{\vet{x}}$ of <span style="color:#1971c2">[Example 5.5](the-max-flow-min-cut-theorem.md#box-13-mf-ex-maxflow)</span>, and $S=\{1,2\}$ gives the minimum cut of capacity $u_{13}+u_{24}=7$.
+    - The sixth search labels only the nodes $1$ and $2$, and the algorithm stops: the flow is $\tilde{\vet{x}}$ of <span style="color:#1971c2">[Example 5.5](the-max-flow-min-cut-theorem.md#box-13-mf-ex-maxflow)</span>, and $S=\{1,2\}$ gives the minimum cut of capacity $u_{1,3}+u_{2,4}=7$.
 
     - The algorithm makes $5$ augmentations, within the bound $\tilde{v}=7$ of <span style="color:#1971c2">[Theorem 5.9](#box-14-mf-th-ff)</span>.
 

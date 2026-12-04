@@ -127,17 +127,17 @@ title: "The dual model and the reduced costs"
     For the network of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span>, the $D(\mathrm{MCF})$ model is
 
     $$
-    \max\; 5\pi_1+2\pi_2-3\pi_4-4\pi_6-\big(4\alpha_{12}+4\alpha_{13}+4\alpha_{24}+2\alpha_{32}+4\alpha_{35}+3\alpha_{43}
-    +5\alpha_{46}+3\alpha_{54}+2\alpha_{56}\big)
+    \max\; 5\pi_1+2\pi_2-3\pi_4-4\pi_6-\big(4\alpha_{1,2}+4\alpha_{1,3}+4\alpha_{2,4}+2\alpha_{3,2}+4\alpha_{3,5}+3\alpha_{4,3}
+    +5\alpha_{4,6}+3\alpha_{5,4}+2\alpha_{5,6}\big)
     $$
 
     with $\vet{\alpha} \ge \vet{0}$, free potentials, and one constraint per arc:
 
     $$
     \begin{array}{lll}
-    \pi_1-\pi_2-\alpha_{12} \le 2, & \pi_1-\pi_3-\alpha_{13} \le 2, & \pi_2-\pi_4-\alpha_{24} \le 5,\\
-    \pi_3-\pi_2-\alpha_{32} \le 2, & \pi_3-\pi_5-\alpha_{35} \le 3, & \pi_4-\pi_3-\alpha_{43} \le 3,\\
-    \pi_4-\pi_6-\alpha_{46} \le 5, & \pi_5-\pi_4-\alpha_{54} \le 5, & \pi_5-\pi_6-\alpha_{56} \le 3.
+    \pi_1-\pi_2-\alpha_{1,2} \le 2, & \pi_1-\pi_3-\alpha_{1,3} \le 2, & \pi_2-\pi_4-\alpha_{2,4} \le 5,\\
+    \pi_3-\pi_2-\alpha_{3,2} \le 2, & \pi_3-\pi_5-\alpha_{3,5} \le 3, & \pi_4-\pi_3-\alpha_{4,3} \le 3,\\
+    \pi_4-\pi_6-\alpha_{4,6} \le 5, & \pi_5-\pi_4-\alpha_{5,4} \le 5, & \pi_5-\pi_6-\alpha_{5,6} \le 3.
     \end{array}
     $$
 

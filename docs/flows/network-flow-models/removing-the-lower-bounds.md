@@ -53,14 +53,14 @@ title: "Removing the lower bounds"
 
 !!! esempio "Example 4.4: a lower bound on the reference network"
 
-    In the network of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> we impose $l_{32}=1$: at least one unit must travel from $3$ to $2$. The column of $(3,2)$ in $\mat{B}$ has $+1$ in row $3$ and $-1$ in row $2$, so $\mat{B}\vet{l}=(0,-1,1,0,0,0)'$ and
+    In the network of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> we impose $l_{3,2}=1$: at least one unit must travel from $3$ to $2$. The column of $(3,2)$ in $\mat{B}$ has $+1$ in row $3$ and $-1$ in row $2$, so $\mat{B}\vet{l}=(0,-1,1,0,0,0)'$ and
 
     $$
-    \vet{b}'=\vet{b}-\mat{B}\vet{l}=(5,\,3,\,-1,\,-3,\,0,\,-4)', \qquad u'_{32}=2-1=1, \qquad \vet{c}'\vet{l}=c_{32}\,
-    l_{32}=2.
+    \vet{b}'=\vet{b}-\mat{B}\vet{l}=(5,\,3,\,-1,\,-3,\,0,\,-4)', \qquad u'_{32}=2-1=1, \qquad \vet{c}'\vet{l}=c_{3,2}\,
+    l_{3,2}=2.
     $$
 
-    Node $3$ becomes a demand node, because it has already sent one unit, and node $2$ has one more unit to send. The substituted network has optimal value $60$; adding the constant $2$, the optimal value with $l_{32}=1$ is $62$.
+    Node $3$ becomes a demand node, because it has already sent one unit, and node $2$ has one more unit to send. The substituted network has optimal value $60$; adding the constant $2$, the optimal value with $l_{3,2}=1$ is $62$.
 
 !!! chiave ""
 

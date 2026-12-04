@@ -313,7 +313,7 @@ title: "The successive shortest path algorithm"
 
     - <em>Iteration $1$.</em> The reduced costs are the costs. The deficit nodes $4$ and $6$ are at distance $7$ and $8$: $t=4$, and $\delta=\min\{5,3,4,4\}=3$. Node $6$ is farther than $t$ and its potential decreases by $7$, not $8$.
 
-    - <em>Iteration $2$.</em> The arcs $(1,2)$, $(2,4)$ of the first path now have reduced cost $0$, and so do their backward arcs. The path $1,3,5,6$ has reduced cost $1$ and cost $8$; $\delta=\min\{2,4,4,4,2\}=2$ is set by $e_1$ and by $u_{56}$.
+    - <em>Iteration $2$.</em> The arcs $(1,2)$, $(2,4)$ of the first path now have reduced cost $0$, and so do their backward arcs. The path $1,3,5,6$ has reduced cost $1$ and cost $8$; $\delta=\min\{2,4,4,4,2\}=2$ is set by $e_1$ and by $u_{5,6}$.
 
     - <em>Iteration $3$.</em> $s=2$, and $d(1)=0$ through the backward arc $(2,1)$. The path $2,4,6$ uses the last unit of $(2,4)$.
 

@@ -66,19 +66,19 @@ title: "The residual network"
 
     For the flow $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 5.1](the-maximum-flow-problem.md#box-2-mf-ex-ref)</span>, of value $3$, the residual network $G(\bar{\vet{x}})$ has $13$ arcs. The six backward arcs, dashed in the figure, are $(2,1)$, $(3,4)$, $(4,2)$, $(5,3)$, $(6,4)$, $(6,5)$.
 
-    - The arc $(2,4)$ is saturated, so it gives only the backward arc $(4,2)$, with $r_{42}=\bar{x}_{24}=3$.
+    - The arc $(2,4)$ is saturated, so it gives only the backward arc $(4,2)$, with $r_{4,2}=\bar{x}_{2,4}=3$.
 
-    - The arc $(1,2)$ has $0<\bar{x}_{12}=3<5$, so it gives the forward arc $(1,2)$, with $r_{12}=2$, and the backward arc $(2,1)$, with $r_{21}=3$.
+    - The arc $(1,2)$ has $0<\bar{x}_{1,2}=3<5$, so it gives the forward arc $(1,2)$, with $r_{1,2}=2$, and the backward arc $(2,1)$, with $r_{2,1}=3$.
 
     ![Figure 3](../../img/maximum-flow/fig03.svg){ .fig loading=lazy  }
 
     The depth-first search of Chapter 1 from node $1$, with the residual arcs of each node by increasing index of the head, labels the nodes $1,2,3,4,6$: from $2$ the only residual arc goes back to $1$, from $3$ the search takes the backward arc $(3,4)$ ($2$ is labelled), and from $4$ the arc $(4,6)$. The augmenting path is $P=1,3,4,6$ (violet), with bottleneck
 
     $$
-    \delta=\min\{r_{13},\,r_{34},\,r_{46}\}=\min\{4,\,2,\,3\}=2 .
+    \delta=\min\{r_{1,3},\,r_{3,4},\,r_{4,6}\}=\min\{4,\,2,\,3\}=2 .
     $$
 
-    Augmenting gives $x_{13}=0+2=2$, $x_{43}=2-2=0$ (backward arc) and $x_{46}=1+2=3$, with value $3+2=5$. The two units that went from $4$ to $3$ now go from $4$ to $6$, and node $3$ receives two new units from $1$, which continue along $3,5,6$.
+    Augmenting gives $x_{1,3}=0+2=2$, $x_{4,3}=2-2=0$ (backward arc) and $x_{4,6}=1+2=3$, with value $3+2=5$. The two units that went from $4$ to $3$ now go from $4$ to $6$, and node $3$ receives two new units from $1$, which continue along $3,5,6$.
 
 <a id="box-11-mf-ex-backward"></a>
 

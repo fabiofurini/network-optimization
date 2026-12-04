@@ -92,7 +92,7 @@ title: "Circulations and their decomposition"
     so $\vet{y}$ is positive on eight arcs of $G(\vet{x}^0)$: the forward arcs $(1,2)$ and $(5,6)$, with $y=1$, and the backward arcs
 
     $$
-    y_{31}=1, \qquad y_{23}=1, \qquad y_{53}=1, \qquad y_{34}=1, \qquad y_{64}=1, \qquad y_{45}=2 .
+    y_{3,1}=1, \qquad y_{2,3}=1, \qquad y_{5,3}=1, \qquad y_{3,4}=1, \qquad y_{6,4}=1, \qquad y_{4,5}=2 .
     $$
 
     We follow the proof of <span style="color:#1971c2">[Lemma 6.5](#box-6-mc-lem-decomp)</span>, starting each time from the first arc with $y>0$ in lexicographic order and leaving every node along its arc with $y>0$ of smallest head:

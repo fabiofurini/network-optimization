@@ -96,7 +96,7 @@ title: "The pivot"
 
 !!! esempio "Example 8.4: a pivot from the tree of $\bar{\vet{x}}$"
 
-    We continue <span style="color:#1971c2">[Example 8.3](potentials-and-optimality.md#box-13-ns-ex-potentials)</span>. The eligible arcs are $(1,3)$ and $(3,5)$, both in $U$, with $\bar{c}_{13}=2$ and $\bar{c}_{35}=1$.
+    We continue <span style="color:#1971c2">[Example 8.3](potentials-and-optimality.md#box-13-ns-ex-potentials)</span>. The eligible arcs are $(1,3)$ and $(3,5)$, both in $U$, with $\bar{c}_{1,3}=2$ and $\bar{c}_{3,5}=1$.
 
     - <em>Entering arc.</em> The largest $|\bar{c}_{ij}|$ is $2$: $e=(1,3)$. It is in $U$, so $C$ is traversed against $(1,3)$: $p=3$ and $q=1$.
 
@@ -125,7 +125,7 @@ title: "The pivot"
 
     - <em>Step and leaving arc.</em> $\theta=\min\{0,4,3\}=0$, and the only blocking arc is $(3,2)$: it leaves the tree, backward, so it goes to $L$. The pivot is degenerate.
 
-    - <em>Update.</em> The flow does not change and the cost stays $63$. The new tree is $T'=\{(1,2),(1,3),(2,4),(4,6),(5,4)\}$, where $(1,3)$ is a basic arc at its capacity. Removing $(3,2)$ from $T$ cuts off $S=\{3\}$, which contains $l=3$: $\pi'_3=\pi_3-\bar{c}_{13}=12-2=10$.
+    - <em>Update.</em> The flow does not change and the cost stays $63$. The new tree is $T'=\{(1,2),(1,3),(2,4),(4,6),(5,4)\}$, where $(1,3)$ is a basic arc at its capacity. Removing $(3,2)$ from $T$ cuts off $S=\{3\}$, which contains $l=3$: $\pi'_3=\pi_3-\bar{c}_{1,3}=12-2=10$.
 
     In the figure the arcs of $C$ are violet, the entering arc dashed; next to each node its potential.
 

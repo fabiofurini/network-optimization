@@ -728,7 +728,7 @@ title: "Exercises · Minimum spanning trees"
 
         ![Figure 10](../img/ex-minimum-spanning-trees/fig10.svg){ .fig loading=lazy  }
 
-    2. Every spanning tree that contains $\{2,6\}$ changes its weight by the same amount if $w_{26}$ changes. Setting $w_{26}=0$, below every other weight, Kruskal's algorithm accepts $\{2,6\}$ first and returns the cheapest tree containing it: $\{\{1,2\},\allowbreak \{1,4\},\allowbreak \{1,5\},\allowbreak \{2,3\},\allowbreak \{2,6\}\}$, with the original costs $w=59$, that is $3$ more than $T$.
+    2. Every spanning tree that contains $\{2,6\}$ changes its weight by the same amount if $w_{2,6}$ changes. Setting $w_{2,6}=0$, below every other weight, Kruskal's algorithm accepts $\{2,6\}$ first and returns the cheapest tree containing it: $\{\{1,2\},\allowbreak \{1,4\},\allowbreak \{1,5\},\allowbreak \{2,3\},\allowbreak \{2,6\}\}$, with the original costs $w=59$, that is $3$ more than $T$.
 
     3. The network works with probability $\prod_{e \in T} p_e$. Maximizing it is the same as minimizing $\sum_{e \in T} (-\log p_e)$, a minimum spanning tree problem with weights $-\log p_e$. These weights have the order of $-p_e$, and Kruskal's algorithm uses only the order: it scans the links by non-increasing reliability and gives
 

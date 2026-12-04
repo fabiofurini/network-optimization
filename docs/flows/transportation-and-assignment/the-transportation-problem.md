@@ -104,7 +104,7 @@ title: "The transportation problem"
 
     ![Figure 1](../../img/transportation-and-assignment/fig01.svg){ .fig loading=lazy  }
 
-    The proportional amounts $x_{ij}=a_i\,d_j/90$ of <span style="color:#1971c2">[Proposition 7.2](#box-2-ta-prop-exist)</span> are feasible, for example $x_{14}=30 \cdot 10/90=\frac{10}{3}$, but fractional; the vertices of the feasible region are integer.
+    The proportional amounts $x_{ij}=a_i\,d_j/90$ of <span style="color:#1971c2">[Proposition 7.2](#box-2-ta-prop-exist)</span> are feasible, for example $x_{1,4}=30 \cdot 10/90=\frac{10}{3}$, but fractional; the vertices of the feasible region are integer.
 
 ## 7.1.2 Unbalanced instances
 
@@ -123,8 +123,8 @@ title: "The transportation problem"
     - The optimal solution, computed with Gurobi, is unique:
 
         $$
-        \tilde{x}_{14}=10,~ \tilde{x}_{16}=15,~ \tilde{x}_{17}=10,~ \tilde{x}_{18}=5,~ \tilde{x}_{27}=30,~ \tilde{x}_{35}=25,~
-        \tilde{x}_{38}=5,
+        \tilde{x}_{1,4}=10,~ \tilde{x}_{1,6}=15,~ \tilde{x}_{1,7}=10,~ \tilde{x}_{1,8}=5,~ \tilde{x}_{2,7}=30,~ \tilde{x}_{3,5}=25,~
+        \tilde{x}_{3,8}=5,
         $$
 
         with cost $155$. Warehouses $1$ and $3$ keep $5$ units each, and warehouse $2$ ships all its supply.
@@ -169,15 +169,15 @@ title: "The transportation problem"
 
     - The distances are $\tilde{d}(1,4)=7$ along $1,2,4$, $\tilde{d}(1,6)=8$ along $1,3,5,6$, $\tilde{d}(2,4)=5$ along $2,4$, and $\tilde{d}(2,6)=10$ along $2,4,6$.
 
-    - The $2 \times 2$ transportation instance has $a_1=5$, $a_2=2$, $d_4=3$, $d_6=4$. With $y_{24}=t \in [0,2]$ the other amounts are $y_{14}=3-t$, $y_{16}=2+t$, $y_{26}=2-t$, and the cost is
+    - The $2 \times 2$ transportation instance has $a_1=5$, $a_2=2$, $d_4=3$, $d_6=4$. With $y_{2,4}=t \in [0,2]$ the other amounts are $y_{1,4}=3-t$, $y_{1,6}=2+t$, $y_{2,6}=2-t$, and the cost is
 
         $$
         7(3-t)+8(2+t)+5t+10(2-t)=57-4t,
         $$
 
-        minimum for $t=2$: $y_{14}=1$, $y_{16}=4$, $y_{24}=2$, $y_{26}=0$, with cost $49$.
+        minimum for $t=2$: $y_{1,4}=1$, $y_{1,6}=4$, $y_{2,4}=2$, $y_{2,6}=0$, with cost $49$.
 
-    - Along the shortest paths this gives the flow $x_{12}=1$, $x_{13}=4$, $x_{24}=3$, $x_{35}=4$, $x_{56}=4$ (blue), of cost $49$, the optimum computed by Gurobi. With the capacities of Chapter 4 this flow is not feasible, since the arc $(5,6)$ has capacity $2$, and the optimum is $60$.
+    - Along the shortest paths this gives the flow $x_{1,2}=1$, $x_{1,3}=4$, $x_{2,4}=3$, $x_{3,5}=4$, $x_{5,6}=4$ (blue), of cost $49$, the optimum computed by Gurobi. With the capacities of Chapter 4 this flow is not feasible, since the arc $(5,6)$ has capacity $2$, and the optimum is $60$.
 
     ![Figure 2](../../img/transportation-and-assignment/fig02.svg){ .fig loading=lazy  }
 

@@ -71,9 +71,9 @@ title: "A transshipment instance"
 
 1. The five blue arcs $(1,2)$, $(1,3)$, $(3,5)$, $(4,6)$, $(5,4)$ form a spanning tree. We ask for reduced cost zero on them, $\pi_i-\pi_j=c_{ij}$, and normalize with $\pi_6=0$.
 
-2. Going backwards from node $6$: $\pi_4=\pi_6+c_{46}=5$, $\pi_5=\pi_4+c_{54}=10$, $\pi_3=\pi_5+c_{35}=13$, $\pi_1=\pi_3+c_{13}=15$ and $\pi_2=\pi_1-c_{12}=13$.
+2. Going backwards from node $6$: $\pi_4=\pi_6+c_{4,6}=5$, $\pi_5=\pi_4+c_{5,4}=10$, $\pi_3=\pi_5+c_{3,5}=13$, $\pi_1=\pi_3+c_{1,3}=15$ and $\pi_2=\pi_1-c_{1,2}=13$.
 
-3. The potential $\pi_i$ is the cost of the tree path from $i$ to $6$: for example, $\pi_1=c_{13}+c_{35}+c_{54}+ c_{46}=2+3+5+5=15$.
+3. The potential $\pi_i$ is the cost of the tree path from $i$ to $6$: for example, $\pi_1=c_{1,3}+c_{3,5}+c_{5,4}+ c_{4,6}=2+3+5+5=15$.
 
 <a id="box-30-nf-ex-cert"></a>
 
@@ -124,9 +124,9 @@ title: "A transshipment instance"
 
     - The dual value is $\sum_{i \in N} b_i\pi_i-\sum_{(i,j) \in A} u_{ij}\alpha_{ij}=86-26=60$, equal to the cost of $\tilde{\vet{x}}$. The potentials coincide with the dual values returned by Gurobi, shifted so that $\pi_6=0$.
 
-- <strong>Uniqueness.</strong> Every optimal flow has gap zero with $(\vet{\pi},\vet{\alpha})$, so by <span style="color:#1971c2">[Theorem 4.19](the-dual-model-and-the-reduced-costs.md#box-26-nf-th-gap)</span> it has $x_{32}=x_{43}=0$, $x_{24}=4$ and $x_{56}=2$. The flow on the five tree arcs is then fixed by conservation, since their columns are linearly independent: $\tilde{\vet{x}}$ is the unique optimal flow.
+- <strong>Uniqueness.</strong> Every optimal flow has gap zero with $(\vet{\pi},\vet{\alpha})$, so by <span style="color:#1971c2">[Theorem 4.19](the-dual-model-and-the-reduced-costs.md#box-26-nf-th-gap)</span> it has $x_{3,2}=x_{4,3}=0$, $x_{2,4}=4$ and $x_{5,6}=2$. The flow on the five tree arcs is then fixed by conservation, since their columns are linearly independent: $\tilde{\vet{x}}$ is the unique optimal flow.
 
-- <strong>The flow $\bar{\vet{x}}$.</strong> The feasible flow $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> costs $63$, and its gap with the same dual solution is $63-60=3=\alpha_{24}(u_{24}-\bar{x}_{24})=3 \cdot (4-3)$: the arc $(2,4)$ is not used enough.
+- <strong>The flow $\bar{\vet{x}}$.</strong> The feasible flow $\bar{\vet{x}}$ of <span style="color:#1971c2">[Example 4.1](networks-and-flows.md#box-3-nf-ex-ref)</span> costs $63$, and its gap with the same dual solution is $63-60=3=\alpha_{2,4}(u_{2,4}-\bar{x}_{2,4})=3 \cdot (4-3)$: the arc $(2,4)$ is not used enough.
 
 !!! chiave ""
 
@@ -186,12 +186,12 @@ title: "A transshipment instance"
     <td><span class="arithmatex">\((3,2)\)</span>, <span class="arithmatex">\((4,3)\)</span> / <span class="arithmatex">\((2,4)\)</span>, <span class="arithmatex">\((5,6)\)</span></td>
     </tr>
     <tr>
-    <td>with <span class="arithmatex">\(l_{32}=1\)</span></td>
+    <td>with <span class="arithmatex">\(l_{3,2}=1\)</span></td>
     <td><span class="arithmatex">\(\vet{b}'=(5,3,-1,-3,0,-4)\)</span>, optimal value <span class="arithmatex">\(62\)</span></td>
     </tr>
     <tr>
     <td>with <span class="arithmatex">\(b_2=4\)</span> (dummy node <span class="arithmatex">\(7\)</span>)</td>
-    <td><span class="arithmatex">\(x_{17}=2\)</span>, optimal value <span class="arithmatex">\(56\)</span></td>
+    <td><span class="arithmatex">\(x_{1,7}=2\)</span>, optimal value <span class="arithmatex">\(56\)</span></td>
     </tr>
     </table></div>
 

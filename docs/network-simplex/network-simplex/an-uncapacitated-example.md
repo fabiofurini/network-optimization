@@ -77,7 +77,7 @@ title: "An uncapacitated example"
     </tr>
     </table></div>
 
-    - The eligible arcs are $(1,2)$, $(3,2)$ and $(5,6)$; the entering arc is $e=(5,6)$, with $\bar{c}_{56}=-7$. It is in $L$, so $C$ follows $(5,6)$.
+    - The eligible arcs are $(1,2)$, $(3,2)$ and $(5,6)$; the entering arc is $e=(5,6)$, with $\bar{c}_{5,6}=-7$. It is in $L$, so $C$ follows $(5,6)$.
 
     - The tree paths to the root are $5,4,6$ and $6$: the apex is $w=6$, and $C$ is $6,4,5,6$.
 
@@ -104,7 +104,7 @@ title: "An uncapacitated example"
 
     - $\theta=4$, and $(4,6)$ leaves the tree, to $L$. The $4$ units for node $6$ now travel on $(5,6)$ instead of $5,4,6$, and the cost becomes $80-4 \cdot 7=52$.
 
-    - Removing $(4,6)$ cuts off $S=\{1,2,3,4,5\}$, which contains $k=5$: these potentials change by $\bar{c}_{56}=-7$.
+    - Removing $(4,6)$ cuts off $S=\{1,2,3,4,5\}$, which contains $k=5$: these potentials change by $\bar{c}_{5,6}=-7$.
 
     ![Figure 3](../../img/network-simplex/fig03.svg){ .fig loading=lazy  }
 
@@ -161,7 +161,7 @@ title: "An uncapacitated example"
     </tr>
     </table></div>
 
-    - The eligible arcs are $(1,2)$ and $(3,2)$; the entering arc is $e=(1,2)$, with $\bar{c}_{12}=-3$, in $L$.
+    - The eligible arcs are $(1,2)$ and $(3,2)$; the entering arc is $e=(1,2)$, with $\bar{c}_{1,2}=-3$, in $L$.
 
     - The tree paths to the root are $1,3,5,6$ and $2,4,5,6$: the apex is $w=5$, and $C$ is $5,3,1,2,4,5$.
 
@@ -194,7 +194,7 @@ title: "An uncapacitated example"
 
     - $\theta=1$, and $(5,4)$ leaves the tree, to $L$. The unit for node $4$ that travelled along $1,3,5,4$, at cost $10$, now travels along $1,2,4$, at cost $7$: the cost becomes $52-1 \cdot 3=49$.
 
-    - Removing $(5,4)$ cuts off $S=\{2,4\}$, which contains $l=2$: these potentials change by $-\bar{c}_{12}=3$.
+    - Removing $(5,4)$ cuts off $S=\{2,4\}$, which contains $l=2$: these potentials change by $-\bar{c}_{1,2}=3$.
 
     ![Figure 4](../../img/network-simplex/fig04.svg){ .fig loading=lazy  }
 
@@ -251,7 +251,7 @@ title: "An uncapacitated example"
     </tr>
     </table></div>
 
-    All the arcs of $L$ have $\bar{c}_{ij}>0$: <code>STOP</code>. By <span style="color:#1971c2">[Theorem 8.10](potentials-and-optimality.md#box-12-ns-th-optimality)</span> the flow $x_{12}=1$, $x_{13}=4$, $x_{24}=3$, $x_{35}=4$, $x_{56}=4$ is the unique optimal flow, with value
+    All the arcs of $L$ have $\bar{c}_{ij}>0$: <code>STOP</code>. By <span style="color:#1971c2">[Theorem 8.10](potentials-and-optimality.md#box-12-ns-th-optimality)</span> the flow $x_{1,2}=1$, $x_{1,3}=4$, $x_{2,4}=3$, $x_{3,5}=4$, $x_{5,6}=4$ is the unique optimal flow, with value
 
     $$
     2 \cdot 1+2 \cdot 4+5 \cdot 3+3 \cdot 4+3 \cdot 4=49 .
@@ -261,7 +261,7 @@ title: "An uncapacitated example"
 
 - Gurobi (gurobipy) confirms the optimal value $49$ and the optimal flow; enumerating all the feasible tree structures gives the same unique optimum.
 
-- The optimal flow sends $4$ units on $(5,6)$, whose capacity in Chapter 4 is $u_{56}=2$: with the capacities this flow is not feasible, and the optimal value rises from $49$ to $60$.
+- The optimal flow sends $4$ units on $(5,6)$, whose capacity in Chapter 4 is $u_{5,6}=2$: with the capacities this flow is not feasible, and the optimal value rises from $49$ to $60$.
 
 !!! chiave ""
 

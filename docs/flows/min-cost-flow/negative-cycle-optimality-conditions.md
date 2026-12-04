@@ -62,7 +62,7 @@ title: "Negative cycle optimality conditions"
 
         By <span style="color:#1971c2">[Theorem 6.7](#box-9-mc-th-negcycle)</span> $\bar{\vet{x}}$ is not optimal. Augmenting by $1$ gives $\tilde{\vet{x}}$, of cost $63-3=60$: the gap $3$ of $\bar{\vet{x}}$ computed with the dual solution in Chapter 4.
 
-    - With $c_{54}=-12$ and $u_{35}=u_{54}=u_{43}=+\infty$, the directed cycle $3,5,4,3$ of $G$ costs $3-12+3=-6$ and has infinite capacities. By <span style="color:#1971c2">[Proposition 6.8](#box-10-mc-prop-unbounded)</span> the model is unbounded, as Gurobi confirms: each unit sent around the cycle lowers the cost by $6$.
+    - With $c_{5,4}=-12$ and $u_{3,5}=u_{5,4}=u_{4,3}=+\infty$, the directed cycle $3,5,4,3$ of $G$ costs $3-12+3=-6$ and has infinite capacities. By <span style="color:#1971c2">[Proposition 6.8](#box-10-mc-prop-unbounded)</span> the model is unbounded, as Gurobi confirms: each unit sent around the cycle lowers the cost by $6$.
 
 !!! chiave ""
 
